@@ -1,0 +1,38 @@
+[
+  {
+    "document_type": "USER",
+    "name": "Ananya Rao",
+    "email": "ananya.rao@orvane.example",
+    "role": "BUYER"
+  },
+  {
+    "document_type": "USER",
+    "name": "Farhan Qureshi",
+    "email": "farhan.qureshi@orvane.example",
+    "role": "BUYER"
+  },
+  {
+    "document_type": "USER",
+    "name": "Divya Menon",
+    "email": "divya.menon@orvane.example",
+    "role": "AP_APPROVER"
+  },
+  {
+    "document_type": "USER",
+    "name": "Suresh Pillai",
+    "email": "suresh.pillai@orvane.example",
+    "role": "SUPPLIER_MASTER"
+  },
+  {
+    "document_type": "USER",
+    "name": "Kiran Bhat",
+    "email": "kiran.bhat@orvane.example",
+    "role": "WAREHOUSE_USER"
+  },
+  {
+    "document_type": "USER",
+    "name": "Neha Kapoor",
+    "email": "neha.kapoor@orvane.example",
+    "role": "AUDITOR"
+  }
+]

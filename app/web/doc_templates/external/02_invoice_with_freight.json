@@ -1,0 +1,76 @@
+{
+  "channel": "EXTERNAL",
+  "id": "invoice_with_freight",
+  "order": 2,
+  "group": "Invoices",
+  "title": "Invoice with freight",
+  "description": "The same delivery, plus a freight charge that is not on the PO.",
+  "creates": [
+    "INVOICE"
+  ],
+  "checks": [
+    {
+      "field": "supplier_code",
+      "against": "SUPPLIER",
+      "value": "SUP-004",
+      "if_missing": "stored, with a HIGH \"supplier not in master\" signal"
+    },
+    {
+      "field": "po_number",
+      "against": "PO",
+      "value": "PO-2026-0104",
+      "if_missing": "stored, noted \"PO not found\": an exception for the Phase 2 agent"
+    },
+    {
+      "field": "freight_amount",
+      "against": "PO freight, or a written approval",
+      "value": "PO-2026-0104 has no freight",
+      "if_missing": "freight is payable only if the buyer approved it in writing: see the Freight approval email template"
+    },
+    {
+      "field": "bank_account, ifsc_code",
+      "against": "supplier master",
+      "value": "40210098765432 / UTIB0002468",
+      "if_missing": "a HIGH bank-mismatch signal; payment must use the master details"
+    }
+  ],
+  "caveats": [
+    "Send the ERP templates first (New supplier, New item, New contract, Purchase order, Goods receipt): this invoice bills that delivery.",
+    "Invoice, Invoice with freight and the original of Corrected invoice all bill the same delivery on PO-2026-0104. Send one of them, or the later ones will look like billing twice.",
+    "Freight must be on the PO or approved by the buyer in writing. Send the Freight approval email template to cover it.",
+    "Tax here is charged on the goods only (18% of 25,000)."
+  ],
+  "documents": [
+    {
+      "document_type": "INVOICE",
+      "invoice_number": "DF/INV/2026/0413",
+      "invoice_date": "2026-12-19",
+      "supplier_name": "Sahyadri Fasteners Pvt Ltd",
+      "supplier_code": "SUP-004",
+      "supplier_tax_id": "36DECFA4321K1Z9",
+      "bank_account": "40210098765432",
+      "ifsc_code": "UTIB0002468",
+      "contact_email": "accounts@sahyadrifasteners.example",
+      "po_number": "PO-2026-0104",
+      "currency": "INR",
+      "subtotal": 25000.0,
+      "freight_amount": 1500.0,
+      "tax_amount": 4500.0,
+      "total_amount": 31000.0,
+      "payment_terms_days": 30,
+      "lines": [
+        {
+          "line_number": 1,
+          "po_line_number": 1,
+          "sku": "FST-BLT-10",
+          "description": "Hex bolt M10 x 50 mm, grade 8.8, zinc plated",
+          "quantity": 2000,
+          "uom": "EA",
+          "unit_price": 12.5,
+          "tax_rate": 18,
+          "line_amount": 25000.0
+        }
+      ]
+    }
+  ]
+}

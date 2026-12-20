@@ -1,0 +1,30 @@
+{
+  "channel": "INTERNAL",
+  "id": "matching_rule",
+  "order": 4,
+  "tier": 1,
+  "title": "Matching rule",
+  "description": "Adds or changes a rule that invoices are checked against.",
+  "creates": [
+    "MATCHING_RULE"
+  ],
+  "needs": [],
+  "caveats": [
+    "rule_code is the key. Sending an existing code adds a new version of that rule, which then applies to every later invoice.",
+    "The standard rules (PRICE_TOLERANCE, QUANTITY_TOLERANCE, FREIGHT_APPROVAL, NEAR_DUPLICATE_INVOICE, GR_BEFORE_INVOICE) carry the client's rules. Change them only on purpose.",
+    "rule_parameters is free JSON; keep amounts in the invoice currency."
+  ],
+  "documents": [
+    {
+      "document_type": "MATCHING_RULE",
+      "rule_code": "GR_BEFORE_INVOICE",
+      "rule_description": "An invoice line is matched only against goods receipts posted on or before the invoice date.",
+      "rule_parameters": {
+        "require_posted_gr": true,
+        "compare": "receipt_date <= invoice_date"
+      },
+      "effective_from": "2026-12-01",
+      "is_active": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "newsletter": "Western India Industrial Expo 2027",
+  "issue": 14,
+  "published": "2026-12-05",
+  "headline": "Exhibitor registrations open for the February 2027 expo in Pune",
+  "sections": [
+    {
+      "title": "Early-bird stalls",
+      "text": "Book a 9 sqm stall before 31 January and pay only 75% of the listed stall fee. Payment links are in your exhibitor portal."
+    },
+    {
+      "title": "Seminar track",
+      "text": "Sessions on predictive maintenance, energy audits and invoice automation for SMEs."
+    },
+    {
+      "title": "Travel",
+      "text": "Partner hotels offer 15% off for exhibitors who quote code EXPO27."
+    }
+  ],
+  "unsubscribe": "Reply STOP to stop receiving these updates."
+}

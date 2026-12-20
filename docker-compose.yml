@@ -1,0 +1,63 @@
+# Values like ${POSTGRES_DB} are read from the .env file next to this file.
+# Docker Compose loads .env automatically; no extra flag is needed.
+# The ":?" form makes `docker compose up` fail with a clear message if a value is missing.
+#
+# Nothing secret lives in this file: credentials come only from .env, which git and
+# .dockerignore both exclude. Both published ports are bound to 127.0.0.1, so neither the
+# database nor the API (which has no login in this demo) is reachable from the network.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: orvane_db
+    restart: unless-stopped
+    environment:
+      # Used only when the data volume is empty (first start).
+      # Changing these later has no effect until the volume is removed.
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is not set in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is not set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Runs once, on first start, against POSTGRES_DB.
+      # Later schema changes live in db/migrations and are applied by the API on startup.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      # Localhost only: for psql or pgAdmin on this machine. The API reaches the database
+      # over the private compose network and does not need this port at all.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      # $$ defers expansion to the container's own environment.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: orvane_api
+    restart: unless-stopped
+    # Passes ANTHROPIC_API_KEY and the app settings in at runtime; they are never baked into the image.
+    env_file: .env
+    environment:
+      # Inside the compose network the database host is "db", not localhost.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:?POSTGRES_USER is not set in .env}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set in .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB is not set in .env}
+    ports:
+      # Bound to localhost only: the intake endpoints have no auth in this demo.
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Live code reload during development.
+      - ./app:/app/app
+      - ./prompts:/app/prompts
+      - ./db:/app/db
+      - ./tests:/app/tests
+      # The evaluation dataset, read-only: the unit tests read their documents from it.
+      - ./eval:/app/eval:ro
+
+volumes:
+  postgres_data:

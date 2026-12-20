@@ -1,0 +1,72 @@
+<div class="intake-grid" id="upload" data-channel="{{ channel }}">
+  <div class="card">
+    <div class="card-head">
+      <div class="seg" id="mode">
+        <button class="active" data-mode="files"><svg class="i"><use href="#i-upload"/></svg>Upload files</button>
+        <button data-mode="paste"><svg class="i"><use href="#i-file"/></svg>Paste JSON</button>
+      </div>
+      <div class="right">
+        <select id="template-select" aria-label="Insert a template"><option value="">Insert a template…</option></select>
+      </div>
+    </div>
+    <div class="card-body">
+      <div data-pane="files">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose JSON files">
+          <div class="ico"><svg class="i xl"><use href="#i-upload"/></svg></div>
+          <b>Drop JSON files here, or click to choose</b>
+          <span>Up to 200 files and 10 MB per upload. A file may hold one document, a list, or <code>{"documents": [...]}</code>.</span>
+          <input type="file" id="file-input" accept=".json,application/json" multiple hidden>
+        </div>
+        <ul class="files" id="file-list"></ul>
+      </div>
+      <div data-pane="paste" hidden>
+        <div class="editor-bar">
+          <button class="btn secondary sm" id="format-btn"><svg class="i"><use href="#i-wand"/></svg>Format</button>
+          <span class="muted small">Tip: paste one document, a list, or <code>{"documents": [...]}</code></span>
+        </div>
+        <div id="tpl-notes"></div>
+        <div class="editor">
+          <div class="gutter" id="gutter"><div>1</div></div>
+          <textarea id="paste-input" spellcheck="false" placeholder='{ "document_type": "...", ... }'></textarea>
+        </div>
+        <div class="editor-status" id="paste-status"></div>
+      </div>
+    </div>
+    <div class="submit-bar">
+      <span class="status" id="upload-status">Nothing selected yet.</span>
+      <div class="right">
+        <button class="btn ghost" id="clear-btn">Clear</button>
+        <button class="btn" id="submit-btn" disabled><svg class="i"><use href="#i-arrow-right"/></svg>Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    {{ trust }}
+  </div>
+</div>
+
+<div class="card uploads" id="uploads-card">
+  <div class="card-head">
+    <h2>Recent uploads</h2><span class="sub">last 20 · from any source: this screen or the API</span>
+    <div class="right"><a class="btn ghost sm" href="/activity?channel={{ channel }}">Show all in Activity <svg class="i"><use href="#i-arrow-right"/></svg></a></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="caret-col"></th><th>Sent</th><th>Batch</th><th>Files</th><th class="num">Documents</th><th>Outcome</th><th>Status</th></tr></thead>
+      <tbody id="uploads-rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<dialog id="tpl-dialog">
+  <form method="dialog">
+    <h3>The editor already has content</h3>
+    <p id="tpl-dialog-text"></p>
+    <div class="row">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn secondary" value="add" id="tpl-add">Add to it</button>
+      <button class="btn" value="replace">Replace</button>
+    </div>
+  </form>
+</dialog>

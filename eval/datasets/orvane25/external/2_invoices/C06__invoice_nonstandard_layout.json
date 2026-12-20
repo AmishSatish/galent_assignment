@@ -1,0 +1,34 @@
+{
+  "Bill No": "NE/INV/2026/554",
+  "Bill Date": "06 Dec 2026",
+  "Vendor": {
+    "Name": "Nilgiri Electricals",
+    "Vendor Code": "SUP-105",
+    "GSTIN": "33AADFN2209H1Z2",
+    "Bank": {
+      "A/c No": "40071190882",
+      "IFSC": "CNRB0002210"
+    },
+    "Email": "billing@nilgirielectricals.example"
+  },
+  "Bill To": "Orvane Industrial, Plant 2, Hosur",
+  "Customer PO": "PO-2026-4106",
+  "Items": [
+    {
+      "Sr": 1,
+      "Item Code": "CBL-4C-10",
+      "Particulars": "Armoured copper power cable, 4 core, 10 sqmm",
+      "Qty": 15,
+      "Unit": "ROLL",
+      "Rate": 26400,
+      "GST %": 18,
+      "Taxable Value": 396000
+    }
+  ],
+  "Taxable Total": 396000,
+  "Freight": 0,
+  "GST": 71280,
+  "Grand Total": 467280,
+  "Currency": "INR",
+  "Credit Days": 30
+}

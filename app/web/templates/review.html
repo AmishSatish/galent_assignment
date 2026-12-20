@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="margin-bottom:14px">
+  <div class="seg" id="sections">
+    <button data-q="invoices" class="active"><svg class="i"><use href="#i-invoice"/></svg>Invoices <span class="n"></span></button>
+    <button data-q="guardrail"><svg class="i"><use href="#i-review"/></svg>Guardrail <span class="n"></span></button>
+    <button data-q="duplicates"><svg class="i"><use href="#i-dup"/></svg>Duplicates <span class="n"></span></button>
+    <button data-q="master_data"><svg class="i"><use href="#i-building"/></svg>Master data <span class="n"></span></button>
+    <button data-q="problems"><svg class="i"><use href="#i-alert"/></svg>Problems <span class="n"></span></button>
+    <button data-q="processed" class="seg-end"><svg class="i"><use href="#i-check"/></svg>Processed</button>
+  </div>
+</div>
+<div class="inbox">
+  <div class="card">
+    <div class="card-head"><h2 id="list-title">Queue</h2><span class="sub" id="list-count"></span></div>
+    <div class="filters" id="filters" hidden></div>
+    <div class="queue-list" id="list"></div>
+  </div>
+  <div class="card detail" id="detail"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/review.js"></script>{% endblock %}

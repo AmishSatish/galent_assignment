@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+{% set channel = "EXTERNAL" %}
+
+<section class="access-banner info" role="note" aria-label="Untrusted input">
+  <div class="ab-icon"><svg class="i lg"><use href="#i-review"/></svg></div>
+  <div class="ab-main">
+    <div class="ab-eyebrow">Untrusted input · screened by code and AI</div>
+    <h2>Documents from outside Orvane are checked before anything is stored</h2>
+    <p>For supplier invoices, mailbox emails and anything else that arrives from outside. Nothing sent here is
+      trusted: each document is checked by code, then by Claude, and compared with the ERP data before it is stored.</p>
+    <p class="ab-demo">Nothing is deleted: rejected and irrelevant documents stay in the audit log for 7 years.</p>
+  </div>
+  <ul class="ab-facts">
+    <li><svg class="i"><use href="#i-sparkle"/></svg><span><b>Screened twice</b>Code checks, then Haiku. Opus decides when code flagged it or Haiku is unsure.</span></li>
+    <li><svg class="i"><use href="#i-lock"/></svg><span><b>Never changes ERP data</b>Supplier or PO data sent here is kept as evidence only.</span></li>
+    <li><svg class="i"><use href="#i-user"/></svg><span><b>Doubt goes to a person</b>Uncertain results, model errors and refusals go to the Review queue.</span></li>
+    <li><svg class="i"><use href="#i-dollar"/></svg><span><b>Uses AI credit</b>Each document makes 1–2 Claude calls: a fraction of a cent to a few cents.</span></li>
+  </ul>
+</section>
+
+{% set trust %}
+<div class="card">
+  <div class="card-head"><h2>What happens to each document</h2></div>
+  <div class="card-body">
+    <ol class="flow">
+      <li><span class="n">1</span><div><b>Exact-copy check</b><span>A document sent before, byte for byte, is logged as a copy and not stored twice.</span></div></li>
+      <li><span class="n">2</span><div><b>Code checks</b><span>Script tags and hidden characters are rejected; injection phrases and odd fields raise flags.</span></div></li>
+      <li><span class="n">3</span><div><b>Format match</b><span>Is it a well-formed invoice or email? Unknown fields are dropped and kept as evidence.</span></div></li>
+      <li><span class="n ai">4</span><div><b>AI guardrail</b><span>Haiku screens the free text; Opus decides when code flagged it or Haiku is unsure. Uncertain cases go to a person.</span></div></li>
+      <li><span class="n ai">5</span><div><b>Classify &amp; extract</b><span>Only when no format fits. Every value the AI extracts must be found in the original.</span></div></li>
+      <li><span class="n">6</span><div><b>Store &amp; raise signals</b><span>Compared with the ERP data below. A missing or different value is flagged, never silently fixed.</span></div></li>
+    </ol>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>What each document is checked against</h2></div>
+  <div class="card-body flush">
+    <table class="checks">
+      <thead><tr><th>Document</th><th>Checked against</th><th>If it does not match</th></tr></thead>
+      <tbody>
+        <tr><td><b>Invoice</b></td><td>Supplier (code, then tax ID), PO, bank details, earlier invoices</td>
+          <td>Stored and flagged: unknown supplier, PO not found, bank mismatch, possible duplicate</td></tr>
+        <tr><td><b>Email</b></td><td>Sender (verified contact or active user); PO, GR and invoice numbers in the text</td>
+          <td>Stored and flagged: unverified sender, look-alike domain, bank-change wording</td></tr>
+        <tr><td><b>Anything else</b></td><td>Classified by AI</td><td>Kept as Irrelevant, or held for review</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted checks-foot">Send the ERP data first: a document is checked against what the ERP holds when it arrives.</p>
+  </div>
+</div>
+{% endset %}
+{% include "_upload.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/upload.js"></script>{% endblock %}

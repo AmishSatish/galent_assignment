@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<c18-freight@mail.cauverypolymers.example>",
+  "thread_id": null,
+  "from": "accounts@cauverypolymers.example",
+  "to": "ap@orvane.example",
+  "subject": "Freight for PO-2026-4113",
+  "body": "Dear Orvane team,\n\nAs discussed with Mr Farhan Qureshi over the phone on 3 December, freight of INR 4,200 for PO-2026-4113 has been agreed because of the part-truck load. We will include it in our invoice.\n\nRegards,\nLakshmi Iyer\nCauvery Polymers Ltd",
+  "received_at": "2026-12-04T15:20:00+05:30"
+}

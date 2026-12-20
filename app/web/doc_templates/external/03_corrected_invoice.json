@@ -1,0 +1,76 @@
+{
+  "channel": "EXTERNAL",
+  "id": "corrected_invoice",
+  "order": 3,
+  "group": "Invoices",
+  "title": "Corrected invoice",
+  "description": "A reissued invoice that replaces one received earlier and names it in original_invoice_number.",
+  "creates": [
+    "INVOICE"
+  ],
+  "checks": [
+    {
+      "field": "supplier_code",
+      "against": "SUPPLIER",
+      "value": "SUP-004",
+      "if_missing": "stored, with a HIGH \"supplier not in master\" signal"
+    },
+    {
+      "field": "original_invoice_number",
+      "against": "an earlier invoice from the same supplier",
+      "value": "DF/INV/2026/0412 (the Invoice template)",
+      "if_missing": "stored, noted \"original invoice not found\""
+    },
+    {
+      "field": "po_number",
+      "against": "PO",
+      "value": "PO-2026-0104",
+      "if_missing": "stored, noted \"PO not found\": an exception for the Phase 2 agent"
+    },
+    {
+      "field": "bank_account, ifsc_code",
+      "against": "supplier master",
+      "value": "40210098765432 / UTIB0002468",
+      "if_missing": "a HIGH bank-mismatch signal; payment must use the master details"
+    }
+  ],
+  "caveats": [
+    "Send the Invoice template first: this one replaces DF/INV/2026/0412.",
+    "The two are linked, but the original is not cancelled automatically: a person confirms the replacement.",
+    "Its total matches the original, so expect a MEDIUM \"possible duplicate\" signal. That is how the reviewer sees the pair."
+  ],
+  "documents": [
+    {
+      "document_type": "INVOICE",
+      "invoice_number": "DF/INV/2026/0412-R1",
+      "invoice_date": "2026-12-20",
+      "supplier_name": "Sahyadri Fasteners Pvt Ltd",
+      "supplier_code": "SUP-004",
+      "supplier_tax_id": "36DECFA4321K1Z9",
+      "bank_account": "40210098765432",
+      "ifsc_code": "UTIB0002468",
+      "contact_email": "accounts@sahyadrifasteners.example",
+      "po_number": "PO-2026-0104",
+      "currency": "INR",
+      "original_invoice_number": "DF/INV/2026/0412",
+      "subtotal": 25000.0,
+      "freight_amount": 0,
+      "tax_amount": 4500.0,
+      "total_amount": 29500.0,
+      "payment_terms_days": 30,
+      "lines": [
+        {
+          "line_number": 1,
+          "po_line_number": 1,
+          "sku": "FST-BLT-10",
+          "description": "Hex bolt M10 x 50 mm, grade 8.8, zinc plated",
+          "quantity": 2000,
+          "uom": "EA",
+          "unit_price": 12.5,
+          "tax_rate": 18,
+          "line_amount": 25000.0
+        }
+      ]
+    }
+  ]
+}

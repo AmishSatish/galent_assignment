@@ -1,0 +1,526 @@
+[
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4101",
+    "supplier_code": "SUP-101",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-03",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 119888,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "FST-M12-BOLT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 6000,
+        "uom": "EA",
+        "unit_price": 12.4,
+        "tax_rate": 18,
+        "line_amount": 74400
+      },
+      {
+        "line_number": 2,
+        "sku": "FST-M16-NUT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 4000,
+        "uom": "EA",
+        "unit_price": 6.8,
+        "tax_rate": 18,
+        "line_amount": 27200
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4102",
+    "supplier_code": "SUP-104",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-05",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 1062000,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PLY-HDPE-GR",
+        "contract_number": "CTR-2026-104",
+        "quantity": 400,
+        "uom": "BAG",
+        "unit_price": 2250,
+        "tax_rate": 18,
+        "line_amount": 900000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4103",
+    "supplier_code": "SUP-102",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-20",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 613600,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "STL-TMT-12",
+        "contract_number": "CTR-2026-102",
+        "quantity": 8000,
+        "uom": "KG",
+        "unit_price": 65,
+        "tax_rate": 18,
+        "line_amount": 520000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4104",
+    "supplier_code": "SUP-106",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-10",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 290280,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "BRG-6205",
+        "contract_number": "CTR-2026-106",
+        "quantity": 600,
+        "uom": "EA",
+        "unit_price": 410,
+        "tax_rate": 18,
+        "line_amount": 246000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4105",
+    "supplier_code": "SUP-101",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-08",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 80240,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "FST-M16-NUT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 10000,
+        "uom": "EA",
+        "unit_price": 6.8,
+        "tax_rate": 18,
+        "line_amount": 68000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4106",
+    "supplier_code": "SUP-105",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-12",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 467280,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "CBL-4C-10",
+        "contract_number": "CTR-2026-105",
+        "quantity": 15,
+        "uom": "ROLL",
+        "unit_price": 26400,
+        "tax_rate": 18,
+        "line_amount": 396000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4107",
+    "supplier_code": "SUP-101",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-25",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 43896,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "FST-M12-BOLT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 3000,
+        "uom": "EA",
+        "unit_price": 12.4,
+        "tax_rate": 18,
+        "line_amount": 37200
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4108",
+    "supplier_code": "SUP-102",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-06",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 453120,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "STL-TMT-16",
+        "contract_number": "CTR-2026-102",
+        "quantity": 6,
+        "uom": "MT",
+        "unit_price": 64000,
+        "tax_rate": 18,
+        "line_amount": 384000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4109",
+    "supplier_code": "SUP-104",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-14",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 2655000,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PLY-HDPE-GR",
+        "contract_number": "CTR-2026-104",
+        "quantity": 1000,
+        "uom": "BAG",
+        "unit_price": 2250,
+        "tax_rate": 18,
+        "line_amount": 2250000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4110",
+    "supplier_code": "SUP-101",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-16",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 48616,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "FST-M12-BOLT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 2500,
+        "uom": "EA",
+        "unit_price": 12.4,
+        "tax_rate": 18,
+        "line_amount": 31000
+      },
+      {
+        "line_number": 2,
+        "sku": "FST-M16-NUT",
+        "contract_number": "CTR-2026-101",
+        "quantity": 1500,
+        "uom": "EA",
+        "unit_price": 6.8,
+        "tax_rate": 18,
+        "line_amount": 10200
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4111",
+    "supplier_code": "SUP-103",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-09",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 483800,
+    "payment_terms_days": 45,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PNT-EPX-GRY",
+        "contract_number": "CTR-2026-103",
+        "quantity": 50,
+        "uom": "PAIL",
+        "unit_price": 8200,
+        "tax_rate": 18,
+        "line_amount": 410000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4112",
+    "supplier_code": "SUP-103",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-18",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 145140,
+    "payment_terms_days": 45,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PNT-EPX-GRY",
+        "contract_number": "CTR-2026-103",
+        "quantity": 300,
+        "uom": "L",
+        "unit_price": 410,
+        "tax_rate": 18,
+        "line_amount": 123000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4113",
+    "supplier_code": "SUP-104",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-19",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 531000,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PLY-HDPE-GR",
+        "contract_number": "CTR-2026-104",
+        "quantity": 200,
+        "uom": "BAG",
+        "unit_price": 2250,
+        "tax_rate": 18,
+        "line_amount": 450000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4114",
+    "supplier_code": "SUP-105",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-21",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 174640,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "CBL-4C-6",
+        "contract_number": "CTR-2026-105",
+        "quantity": 10,
+        "uom": "ROLL",
+        "unit_price": 14800,
+        "tax_rate": 18,
+        "line_amount": 148000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4115",
+    "supplier_code": "SUP-103",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-24",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 155760,
+    "payment_terms_days": 45,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PNT-PU-BLU",
+        "contract_number": "CTR-2026-103",
+        "quantity": 20,
+        "uom": "PAIL",
+        "unit_price": 6600,
+        "tax_rate": 18,
+        "line_amount": 132000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4116",
+    "supplier_code": "SUP-106",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-22",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 193520,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "BRG-6205",
+        "contract_number": "CTR-2026-106",
+        "quantity": 400,
+        "uom": "EA",
+        "unit_price": 410,
+        "tax_rate": 18,
+        "line_amount": 164000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4117",
+    "supplier_code": "SUP-105",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-23",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 139712,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "CBL-4C-6",
+        "contract_number": "CTR-2026-105",
+        "quantity": 8,
+        "uom": "ROLL",
+        "unit_price": 14800,
+        "tax_rate": 18,
+        "line_amount": 118400
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4118",
+    "supplier_code": "SUP-105",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-30",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 139712,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "CBL-4C-6",
+        "contract_number": "CTR-2026-105",
+        "quantity": 8,
+        "uom": "ROLL",
+        "unit_price": 14800,
+        "tax_rate": 18,
+        "line_amount": 118400
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4119",
+    "supplier_code": "SUP-102",
+    "buyer_email": "ananya.rao@orvane.example",
+    "order_date": "2026-11-26",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 226560,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "STL-TMT-16",
+        "contract_number": "CTR-2026-102",
+        "quantity": 3,
+        "uom": "MT",
+        "unit_price": 64000,
+        "tax_rate": 18,
+        "line_amount": 192000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4120",
+    "supplier_code": "SUP-104",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-28",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 318600,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "PLY-HDPE-GR",
+        "contract_number": "CTR-2026-104",
+        "quantity": 120,
+        "uom": "BAG",
+        "unit_price": 2250,
+        "tax_rate": 18,
+        "line_amount": 270000
+      }
+    ]
+  },
+  {
+    "document_type": "PO",
+    "po_number": "PO-2026-4121",
+    "supplier_code": "SUP-106",
+    "buyer_email": "farhan.qureshi@orvane.example",
+    "order_date": "2026-11-27",
+    "currency": "INR",
+    "freight_amount": 0,
+    "total_amount": 162840,
+    "payment_terms_days": 30,
+    "status": "OPEN",
+    "lines": [
+      {
+        "line_number": 1,
+        "sku": "BRG-6305",
+        "contract_number": "CTR-2026-106",
+        "quantity": 200,
+        "uom": "EA",
+        "unit_price": 690,
+        "tax_rate": 18,
+        "line_amount": 138000
+      }
+    ]
+  }
+]

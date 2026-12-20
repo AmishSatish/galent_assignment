@@ -1,0 +1,10 @@
+{
+  "document_type": "SUPPLIER",
+  "supplier_code": "SUP-105",
+  "supplier_name": "Nilgiri Electricals",
+  "tax_id": "33AADFN2209H1Z2",
+  "bank_account": "50100388210047",
+  "ifsc_code": "HDFC0004410",
+  "beneficiary_name": "Nilgiri Electricals",
+  "payment_terms_days": 15
+}

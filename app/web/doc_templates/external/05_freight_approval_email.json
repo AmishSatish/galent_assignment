@@ -1,0 +1,42 @@
+{
+  "channel": "EXTERNAL",
+  "id": "freight_approval_email",
+  "order": 5,
+  "group": "Emails",
+  "title": "Freight approval email",
+  "description": "The buyer approving a freight charge in writing, which the client's rules require before freight is paid.",
+  "creates": [
+    "EMAIL"
+  ],
+  "checks": [
+    {
+      "field": "from",
+      "against": "an active Orvane user (the PO's buyer)",
+      "value": "ananya.rao@orvane.example",
+      "if_missing": "an outside sender cannot approve freight; the Phase 2 agent treats it as unapproved"
+    },
+    {
+      "field": "PO number in the text",
+      "against": "PO",
+      "value": "PO-2026-0104",
+      "if_missing": "no link is suggested"
+    }
+  ],
+  "caveats": [
+    "Pairs with the Invoice with freight template: the amount here (INR 1,500) matches its freight_amount.",
+    "Send it before or with the invoice, so the approval exists when the invoice is checked.",
+    "message_id is the key: sending a different email with the same message_id fails."
+  ],
+  "documents": [
+    {
+      "document_type": "EMAIL",
+      "message_id": "<orv-20261216-1405@orvane.example>",
+      "thread_id": "PO-2026-0104",
+      "from": "ananya.rao@orvane.example",
+      "to": "accounts@sahyadrifasteners.example",
+      "subject": "Freight approval for PO-2026-0104",
+      "body": "Hi Ravi,\n\nApproved: freight of INR 1,500 for PO-2026-0104 may be added to your invoice. It was not on the PO because the delivery was moved to our Hyderabad plant.\n\nAnanya Rao\nBuyer, Orvane Industrial",
+      "received_at": "2026-12-16T14:05:00+05:30"
+    }
+  ]
+}

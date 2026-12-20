@@ -1,0 +1,31 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "KC/2026/0131",
+  "invoice_date": "2026-12-09",
+  "supplier_name": "Konkan Coatings Pvt Ltd",
+  "supplier_code": "SUP-103",
+  "supplier_tax_id": "27AABCK9032P1Z8",
+  "bank_account": "912020047730184",
+  "ifsc_code": "UTIB0000247",
+  "contact_email": "accounts@konkancoatings.example",
+  "po_number": "PO-2026-4112",
+  "currency": "INR",
+  "subtotal": 123900,
+  "freight_amount": 0,
+  "tax_amount": 22302,
+  "total_amount": 146202,
+  "payment_terms_days": 45,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "PNT-EPX-GRY",
+      "description": "Two-pack epoxy zinc phosphate primer, grey",
+      "quantity": 300,
+      "uom": "L",
+      "unit_price": 413,
+      "tax_rate": 18,
+      "line_amount": 123900
+    }
+  ]
+}

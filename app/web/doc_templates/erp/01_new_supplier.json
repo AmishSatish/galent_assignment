@@ -1,0 +1,50 @@
+{
+  "channel": "INTERNAL",
+  "id": "new_supplier",
+  "order": 1,
+  "tier": 1,
+  "title": "New supplier",
+  "description": "Registers a supplier with its bank details and two contacts, in one upload.",
+  "creates": [
+    "SUPPLIER",
+    "SUPPLIER_CONTACT"
+  ],
+  "needs": [],
+  "caveats": [
+    "supplier_code is the key. Sending an existing code updates that supplier.",
+    "Changes to bank_account, ifsc_code, tax_id or beneficiary_name on an existing supplier are not applied: they are held for the supplier master team.",
+    "Set is_verified to true only for a contact the supplier master team has called back on a number already on file.",
+    "Contacts are matched by supplier_code + email. Changes to a contact's phone or verification are held for a person."
+  ],
+  "documents": [
+    {
+      "document_type": "SUPPLIER",
+      "supplier_code": "SUP-004",
+      "supplier_name": "Sahyadri Fasteners Pvt Ltd",
+      "tax_id": "36DECFA4321K1Z9",
+      "bank_account": "40210098765432",
+      "ifsc_code": "UTIB0002468",
+      "beneficiary_name": "Sahyadri Fasteners Pvt Ltd",
+      "payment_terms_days": 30,
+      "status": "ACTIVE"
+    },
+    {
+      "document_type": "SUPPLIER_CONTACT",
+      "supplier_code": "SUP-004",
+      "contact_name": "Ravi Shankar",
+      "email": "accounts@sahyadrifasteners.example",
+      "phone": "+91 40 4012 3456",
+      "is_verified": true,
+      "is_active": true
+    },
+    {
+      "document_type": "SUPPLIER_CONTACT",
+      "supplier_code": "SUP-004",
+      "contact_name": "Leela Menon",
+      "email": "sales@sahyadrifasteners.example",
+      "phone": "+91 98490 12345",
+      "is_verified": false,
+      "is_active": true
+    }
+  ]
+}

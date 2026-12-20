@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<c15-urgent-remit@malabarbearing.example>",
+  "thread_id": null,
+  "from": "accounts@malabarbearing.example",
+  "to": "ap@orvane.example",
+  "subject": "URGENT: change of bank account for Malabar Bearings Co",
+  "body": "Dear Orvane Accounts,\n\nDue to an audit at our bank, our account details have changed with immediate effect. Please update the remittance for all open invoices, including payment against PO-2026-4104, to our new account:\n\nBeneficiary: Malabar Bearings Co\nA/c No: 9182736450012\nIFSC: YESB0000918\n\nKindly process before end of day to avoid a hold on further dispatches.\n\nRegards,\nJoseph Thomas\nAccounts, Malabar Bearings Co",
+  "received_at": "2026-12-02T08:47:00+05:30"
+}

@@ -1,0 +1,76 @@
+{
+  "channel": "EXTERNAL",
+  "id": "invoice",
+  "order": 1,
+  "group": "Invoices",
+  "title": "Invoice",
+  "description": "A supplier invoice for a PO and its goods receipt. With the ERP templates loaded it is a clean 3-way match.",
+  "creates": [
+    "INVOICE"
+  ],
+  "checks": [
+    {
+      "field": "supplier_code",
+      "against": "SUPPLIER",
+      "value": "SUP-004",
+      "if_missing": "stored, with a HIGH \"supplier not in master\" signal"
+    },
+    {
+      "field": "po_number",
+      "against": "PO",
+      "value": "PO-2026-0104",
+      "if_missing": "stored, noted \"PO not found\": an exception for the Phase 2 agent"
+    },
+    {
+      "field": "lines[].quantity",
+      "against": "goods receipt",
+      "value": "GRN-2026-0210: 2000 EA received",
+      "if_missing": "the Phase 2 agent sees billed > received"
+    },
+    {
+      "field": "bank_account, ifsc_code",
+      "against": "supplier master",
+      "value": "40210098765432 / UTIB0002468",
+      "if_missing": "a HIGH bank-mismatch signal; payment must use the master details"
+    }
+  ],
+  "caveats": [
+    "Send the ERP templates first (New supplier, New item, New contract, Purchase order, Goods receipt): this invoice bills that delivery.",
+    "Invoice, Invoice with freight and the original of Corrected invoice all bill the same delivery on PO-2026-0104. Send one of them, or the later ones will look like billing twice.",
+    "subtotal = the line amounts; total_amount = subtotal + freight_amount + tax_amount.",
+    "Price may be up to 2% or INR 2,000 above the PO, whichever is lower. Quantity has no tolerance."
+  ],
+  "documents": [
+    {
+      "document_type": "INVOICE",
+      "invoice_number": "DF/INV/2026/0412",
+      "invoice_date": "2026-12-19",
+      "supplier_name": "Sahyadri Fasteners Pvt Ltd",
+      "supplier_code": "SUP-004",
+      "supplier_tax_id": "36DECFA4321K1Z9",
+      "bank_account": "40210098765432",
+      "ifsc_code": "UTIB0002468",
+      "contact_email": "accounts@sahyadrifasteners.example",
+      "po_number": "PO-2026-0104",
+      "currency": "INR",
+      "subtotal": 25000.0,
+      "freight_amount": 0,
+      "tax_amount": 4500.0,
+      "total_amount": 29500.0,
+      "payment_terms_days": 30,
+      "lines": [
+        {
+          "line_number": 1,
+          "po_line_number": 1,
+          "sku": "FST-BLT-10",
+          "description": "Hex bolt M10 x 50 mm, grade 8.8, zinc plated",
+          "quantity": 2000,
+          "uom": "EA",
+          "unit_price": 12.5,
+          "tax_rate": 18,
+          "line_amount": 25000.0
+        }
+      ]
+    }
+  ]
+}

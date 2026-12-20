@@ -1,0 +1,34 @@
+{
+  "channel": "INTERNAL",
+  "id": "new_item",
+  "order": 2,
+  "tier": 1,
+  "title": "New item",
+  "description": "Registers an item and how its other units convert to the base unit.",
+  "creates": [
+    "ITEM",
+    "UOM_CONVERSION"
+  ],
+  "needs": [],
+  "caveats": [
+    "sku is the key. Sending an existing SKU updates that item.",
+    "A conversion reads: 1 from_uom = conversion_factor × to_uom. Here 1 BOX = 100 EA.",
+    "Add a conversion for every unit a PO, goods receipt or invoice may use. Without one, a receipt in another unit cannot update the PO's received status."
+  ],
+  "documents": [
+    {
+      "document_type": "ITEM",
+      "sku": "FST-BLT-10",
+      "item_name": "Hex bolt M10 x 50 mm, grade 8.8",
+      "description": "Zinc-plated hex bolt, M10 thread, 50 mm length",
+      "base_uom": "EA"
+    },
+    {
+      "document_type": "UOM_CONVERSION",
+      "sku": "FST-BLT-10",
+      "from_uom": "BOX",
+      "to_uom": "EA",
+      "conversion_factor": 100
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Never bake secrets into the image; they are passed in at runtime.
+.env
+*.env
+.git
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv

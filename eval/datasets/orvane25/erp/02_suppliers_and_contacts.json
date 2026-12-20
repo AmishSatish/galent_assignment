@@ -1,0 +1,131 @@
+[
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-101",
+    "supplier_name": "Deccan Fasteners Pvt Ltd",
+    "tax_id": "27AAECD4821K1Z5",
+    "bank_account": "50200041827731",
+    "ifsc_code": "HDFC0001234",
+    "beneficiary_name": "Deccan Fasteners Pvt Ltd",
+    "payment_terms_days": 30,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-101",
+    "contact_name": "Imran Shaikh",
+    "email": "accounts@deccanfasteners.example",
+    "phone": "+91 98200 41827",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-102",
+    "supplier_name": "Aravalli Steel Works",
+    "tax_id": "08AAFCA7310M1ZQ",
+    "bank_account": "31870411209",
+    "ifsc_code": "SBIN0004521",
+    "beneficiary_name": "Aravalli Steel Works",
+    "payment_terms_days": 30,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-102",
+    "contact_name": "Karthik Rao",
+    "email": "accounts@aravallisteel.example",
+    "phone": "+91 94140 77310",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-103",
+    "supplier_name": "Konkan Coatings Pvt Ltd",
+    "tax_id": "27AABCK9032P1Z8",
+    "bank_account": "912020047730184",
+    "ifsc_code": "UTIB0000247",
+    "beneficiary_name": "Konkan Coatings Pvt Ltd",
+    "payment_terms_days": 45,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-103",
+    "contact_name": "Rohan Desai",
+    "email": "accounts@konkancoatings.example",
+    "phone": "+91 98225 90321",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-104",
+    "supplier_name": "Cauvery Polymers Ltd",
+    "tax_id": "29AACCC5521F1ZX",
+    "bank_account": "6011004589211",
+    "ifsc_code": "ICIC0000611",
+    "beneficiary_name": "Cauvery Polymers Ltd",
+    "payment_terms_days": 30,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-104",
+    "contact_name": "Lakshmi Iyer",
+    "email": "accounts@cauverypolymers.example",
+    "phone": "+91 98450 55210",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-105",
+    "supplier_name": "Nilgiri Electricals",
+    "tax_id": "33AADFN2209H1Z2",
+    "bank_account": "40071190882",
+    "ifsc_code": "CNRB0002210",
+    "beneficiary_name": "Nilgiri Electricals",
+    "payment_terms_days": 30,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-105",
+    "contact_name": "Arun Kumar",
+    "email": "billing@nilgirielectricals.example",
+    "phone": "+91 94440 22091",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER",
+    "supplier_code": "SUP-106",
+    "supplier_name": "Malabar Bearings Co",
+    "tax_id": "32AAKFM6614B1ZT",
+    "bank_account": "1287300045519",
+    "ifsc_code": "FDRL0001287",
+    "beneficiary_name": "Malabar Bearings Co",
+    "payment_terms_days": 30,
+    "status": "ACTIVE"
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-106",
+    "contact_name": "Joseph Thomas",
+    "email": "accounts@malabarbearings.example",
+    "phone": "+91 94470 66142",
+    "is_verified": true,
+    "is_active": true
+  },
+  {
+    "document_type": "SUPPLIER_CONTACT",
+    "supplier_code": "SUP-101",
+    "contact_name": "Kavya Joshi",
+    "email": "sales@deccanfasteners.example",
+    "phone": "+91 90040 11873",
+    "is_verified": false,
+    "is_active": true
+  }
+]

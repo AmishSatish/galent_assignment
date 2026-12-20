@@ -1,0 +1,31 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "CPL-26-0951",
+  "invoice_date": "2026-12-15",
+  "supplier_name": "Cauvery Polymers Ltd",
+  "supplier_code": "SUP-104",
+  "supplier_tax_id": "29AACCC5521F1ZX",
+  "bank_account": "6011004589211",
+  "ifsc_code": "ICIC0000611",
+  "contact_email": "accounts@cauverypolymers.example",
+  "po_number": "PO-2026-4125",
+  "currency": "INR",
+  "subtotal": 360000,
+  "freight_amount": 3800,
+  "tax_amount": 64800,
+  "total_amount": 428600,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "PLY-HDPE-GR",
+      "description": "HDPE granules, injection moulding grade, MFI 8",
+      "quantity": 160,
+      "uom": "BAG",
+      "unit_price": 2250,
+      "tax_rate": 18,
+      "line_amount": 360000
+    }
+  ]
+}

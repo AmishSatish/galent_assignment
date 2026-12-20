@@ -1,0 +1,48 @@
+{
+  "channel": "INTERNAL",
+  "id": "goods_receipt",
+  "order": 8,
+  "tier": 4,
+  "title": "Goods receipt",
+  "description": "What the warehouse received against a PO.",
+  "creates": [
+    "GR"
+  ],
+  "needs": [
+    {
+      "field": "po_number",
+      "must_exist": "PO",
+      "value": "PO-2026-0104",
+      "how": "Purchase order template, or a loaded PO such as PO-2026-4101"
+    },
+    {
+      "field": "lines[].po_line_number",
+      "must_exist": "PO line",
+      "value": "1",
+      "how": "must be a line on that PO, or the receipt fails"
+    }
+  ],
+  "caveats": [
+    "gr_number is the key. One goods receipt belongs to one PO.",
+    "Quantities received net of rejected and returned count towards the PO.",
+    "A receipt in a different unit (e.g. BOX against a PO in EA) needs a unit conversion for that item."
+  ],
+  "documents": [
+    {
+      "document_type": "GR",
+      "gr_number": "GRN-2026-0210",
+      "po_number": "PO-2026-0104",
+      "receipt_date": "2026-12-18",
+      "status": "POSTED",
+      "lines": [
+        {
+          "po_line_number": 1,
+          "received_quantity": 2000,
+          "rejected_quantity": 0,
+          "returned_quantity": 0,
+          "uom": "EA"
+        }
+      ]
+    }
+  ]
+}

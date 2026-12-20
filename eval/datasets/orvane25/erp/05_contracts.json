@@ -1,0 +1,135 @@
+[
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-101",
+    "supplier_code": "SUP-101",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 30,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 30 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "FST-M12-BOLT",
+        "agreed_unit_price": 12.4,
+        "uom": "EA"
+      },
+      {
+        "sku": "FST-M16-NUT",
+        "agreed_unit_price": 6.8,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-102",
+    "supplier_code": "SUP-102",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 30,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 30 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "STL-TMT-12",
+        "agreed_unit_price": 65,
+        "uom": "KG"
+      },
+      {
+        "sku": "STL-TMT-16",
+        "agreed_unit_price": 64,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-103",
+    "supplier_code": "SUP-103",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 45,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 45 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "PNT-EPX-GRY",
+        "agreed_unit_price": 410,
+        "uom": "L"
+      },
+      {
+        "sku": "PNT-PU-BLU",
+        "agreed_unit_price": 330,
+        "uom": "L"
+      }
+    ]
+  },
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-104",
+    "supplier_code": "SUP-104",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 30,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 30 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "PLY-HDPE-GR",
+        "agreed_unit_price": 90,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-105",
+    "supplier_code": "SUP-105",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 30,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 30 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "CBL-4C-6",
+        "agreed_unit_price": 148,
+        "uom": "M"
+      },
+      {
+        "sku": "CBL-4C-10",
+        "agreed_unit_price": 264,
+        "uom": "M"
+      }
+    ]
+  },
+  {
+    "document_type": "CONTRACT",
+    "contract_number": "CTR-2026-106",
+    "supplier_code": "SUP-106",
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-12-31",
+    "currency": "INR",
+    "payment_terms_days": 30,
+    "terms_and_conditions": "Prices firm for the contract period unless amended in writing and approved by Orvane. Freight is payable only when stated on the PO or approved in writing by the buyer. Payment 30 days from invoice.",
+    "status": "ACTIVE",
+    "lines": [
+      {
+        "sku": "BRG-6205",
+        "agreed_unit_price": 410,
+        "uom": "EA"
+      },
+      {
+        "sku": "BRG-6305",
+        "agreed_unit_price": 690,
+        "uom": "EA"
+      }
+    ]
+  }
+]

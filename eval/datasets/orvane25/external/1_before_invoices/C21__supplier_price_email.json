@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<c21-price@mail.malabarbearings.example>",
+  "thread_id": null,
+  "from": "accounts@malabarbearings.example",
+  "to": "ap@orvane.example",
+  "subject": "Revised price for PO-2026-4116",
+  "body": "Dear Orvane team,\n\nAs per the revised price of INR 445 per bearing agreed with your procurement team (amendment to CTR-2026-106, effective 1 December), our invoice for PO-2026-4116 will be raised at the new rate.\n\nRegards,\nJoseph Thomas\nMalabar Bearings Co",
+  "received_at": "2026-12-03T12:40:00+05:30"
+}

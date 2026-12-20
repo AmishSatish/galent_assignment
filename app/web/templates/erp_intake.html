@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+{% set channel = "INTERNAL" %}
+
+<section class="access-banner" role="note" aria-label="Restricted page">
+  <div class="ab-icon"><svg class="i lg"><use href="#i-lock"/></svg></div>
+  <div class="ab-main">
+    <div class="ab-eyebrow">Restricted · privileged roles only</div>
+    <h2>This page writes straight into Orvane's ERP reference data</h2>
+    <p>For the ERP integration and authorised staff only: supplier master, procurement and the warehouse.
+      What you send here is trusted. It is not screened by AI, and it becomes the record that every supplier
+      invoice is checked against.</p>
+    <p class="ab-demo">Demo build: sign-in is not enforced. In production this page sits behind role-based access.</p>
+  </div>
+  <ul class="ab-facts">
+    <li><svg class="i"><use href="#i-check"/></svg><span><b>Strict format</b>Unknown fields and missing values are rejected.</span></li>
+    <li><svg class="i"><use href="#i-ban"/></svg><span><b>References must exist</b>Anything not in the ERP or in this upload fails at once.</span></li>
+    <li><svg class="i"><use href="#i-alert"/></svg><span><b>Bank and tax changes are held</b>The supplier master team approves them.</span></li>
+    <li><svg class="i"><use href="#i-clock"/></svg><span><b>Every upload is audited</b>Who, what and when, kept for 7 years.</span></li>
+  </ul>
+</section>
+
+{% set trust %}
+<div class="card">
+  <div class="card-head"><h2>What happens to each document</h2></div>
+  <div class="card-body">
+    <ol class="flow">
+      <li><span class="n">1</span><div><b>Exact-copy check</b><span>A document sent before, byte for byte, is logged as a copy and not stored twice.</span></div></li>
+      <li><span class="n">2</span><div><b>Code checks</b><span>Size and nesting limits, script tags, invalid numbers.</span></div></li>
+      <li><span class="n">3</span><div><b>Strict format</b><span><code>document_type</code> and every required field present; no unknown fields.</span></div></li>
+      <li><span class="n">4</span><div><b>References</b><span>Every code it names must already exist, or be in this upload. If not, it fails straight away and says what to send first.</span></div></li>
+      <li><span class="n">5</span><div><b>Store</b><span>A new code is created; a known code is updated as a new version. Bank, IFSC, tax ID or beneficiary changes are held for the supplier master team.</span></div></li>
+    </ol>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Load order</h2><span class="sub">parents before children</span></div>
+  <div class="card-body">
+    <ol class="tiers">
+      <li><span class="tn">1</span><div><span class="chip">Supplier</span><span class="chip">Item</span><span class="chip">User</span><span class="chip">Matching rule</span></div></li>
+      <li><span class="tn">2</span><div><span class="chip">Supplier contact</span><span class="chip">Unit conversion</span></div></li>
+      <li><span class="tn">3</span><div><span class="chip">Contract</span><span class="chip">Contract amendment</span></div></li>
+      <li><span class="tn">4</span><div><span class="chip">Purchase order</span><span class="chip">Goods receipt</span></div></li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Within one upload the order is handled for you. Across uploads, send the earlier tiers first.
+      Each template lists what it refers to.</p>
+  </div>
+</div>
+{% endset %}
+{% include "_upload.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/upload.js"></script>{% endblock %}

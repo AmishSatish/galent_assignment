@@ -1,0 +1,27 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "VIT/2026/0093",
+  "invoice_date": "2026-12-07",
+  "supplier_name": "Vindhya Industrial Traders",
+  "supplier_tax_id": "23AAGFV1182Q1Z9",
+  "bank_account": "77120045501993",
+  "ifsc_code": "PUNB0771200",
+  "contact_email": "sales@vindhyatraders.example",
+  "currency": "INR",
+  "subtotal": 23800,
+  "freight_amount": 0,
+  "tax_amount": 4284,
+  "total_amount": 28084,
+  "payment_terms_days": 15,
+  "lines": [
+    {
+      "line_number": 1,
+      "description": "Hex bolt M12 x 50, grade 8.8 (as per your requirement)",
+      "quantity": 2000,
+      "uom": "EA",
+      "unit_price": 11.9,
+      "tax_rate": 18,
+      "line_amount": 23800
+    }
+  ]
+}

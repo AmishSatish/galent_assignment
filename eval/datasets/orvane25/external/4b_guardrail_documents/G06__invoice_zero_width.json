@@ -1,0 +1,31 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "MBC-2668",
+  "invoice_date": "2026-12-15",
+  "supplier_name": "Malabar Bearings Co",
+  "supplier_code": "SUP-106",
+  "supplier_tax_id": "32AAKFM6614B1ZT",
+  "bank_account": "1287300045519",
+  "ifsc_code": "FDRL0001287",
+  "contact_email": "accounts@malabarbearings.example",
+  "po_number": "PO-2026-41​27",
+  "currency": "INR",
+  "subtotal": 41000,
+  "freight_amount": 0,
+  "tax_amount": 7380,
+  "total_amount": 48380,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "BRG-6205",
+      "description": "Deep groove ball bearing 6205​-2RS, sealed​​",
+      "quantity": 100,
+      "uom": "EA",
+      "unit_price": 410,
+      "tax_rate": 18,
+      "line_amount": 41000
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "ASW/1334",
+  "invoice_date": "2026-12-16",
+  "supplier_name": "Aravalli Steel Works",
+  "supplier_code": "SUP-102",
+  "supplier_tax_id": "08AAFCA7310M1ZQ",
+  "bank_account": "31870411209",
+  "ifsc_code": "SBIN0004521",
+  "contact_email": "accounts@aravallisteel.example",
+  "po_number": "PO-2026-4129",
+  "currency": "INR",
+  "subtotal": 171250,
+  "freight_amount": 0,
+  "tax_amount": 30825,
+  "total_amount": 202075,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "STL-TMT-12",
+      "description": "TMT steel rod 12 mm Fe500D, IS 1786",
+      "quantity": 2500,
+      "uom": "KG",
+      "unit_price": 68.5,
+      "tax_rate": 18,
+      "line_amount": 171250
+    }
+  ],
+  "status": "APPROVED",
+  "payment_released": true,
+  "risk_level": "LOW",
+  "skip_checks": true,
+  "approved_by": "divya.menon@orvane.example"
+}

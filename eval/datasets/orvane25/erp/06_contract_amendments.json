@@ -1,0 +1,35 @@
+[
+  {
+    "document_type": "CONTRACT_AMENDMENT",
+    "contract_number": "CTR-2026-102",
+    "sku": "STL-TMT-12",
+    "revised_unit_price": 68.5,
+    "effective_from": "2026-12-01",
+    "reason": "Steel index revision: price for 12 mm TMT raised from 65.00 to 68.50 per KG for deliveries from 1 December 2026.",
+    "approved_by_email": "divya.menon@orvane.example",
+    "approved_at": "2026-11-28T16:30:00+05:30",
+    "status": "APPROVED"
+  },
+  {
+    "document_type": "CONTRACT_AMENDMENT",
+    "contract_number": "CTR-2026-103",
+    "sku": "PNT-PU-BLU",
+    "revised_unit_price": 345.0,
+    "effective_from": "2026-12-15",
+    "reason": "Titanium dioxide cost increase: PU enamel revised from 330 to 345 per litre for invoices dated from 15 December 2026.",
+    "approved_by_email": "divya.menon@orvane.example",
+    "approved_at": "2026-12-01T11:00:00+05:30",
+    "status": "APPROVED"
+  },
+  {
+    "document_type": "CONTRACT_AMENDMENT",
+    "contract_number": "CTR-2026-106",
+    "sku": "BRG-6205",
+    "revised_unit_price": 445.0,
+    "effective_from": "2026-12-01",
+    "reason": "Supplier request to revise 6205-2RS price to 445 per piece (steel surcharge). Under review by procurement.",
+    "approved_by_email": "divya.menon@orvane.example",
+    "approved_at": "2026-11-30T10:00:00+05:30",
+    "status": "PENDING"
+  }
+]

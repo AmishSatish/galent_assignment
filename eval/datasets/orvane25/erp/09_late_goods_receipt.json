@@ -1,0 +1,16 @@
+[
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4108",
+    "po_number": "PO-2026-4107",
+    "receipt_date": "2026-12-11",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 3000,
+        "uom": "EA"
+      }
+    ]
+  }
+]

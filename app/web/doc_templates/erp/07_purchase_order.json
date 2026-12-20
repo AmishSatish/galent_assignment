@@ -1,0 +1,63 @@
+{
+  "channel": "INTERNAL",
+  "id": "purchase_order",
+  "order": 7,
+  "tier": 4,
+  "title": "Purchase order",
+  "description": "An order to a supplier. Invoices are matched against it and its goods receipts.",
+  "creates": [
+    "PO"
+  ],
+  "needs": [
+    {
+      "field": "supplier_code",
+      "must_exist": "SUPPLIER",
+      "value": "SUP-004",
+      "how": "New supplier template, or a loaded supplier such as SUP-101"
+    },
+    {
+      "field": "buyer_email",
+      "must_exist": "USER",
+      "value": "ananya.rao@orvane.example",
+      "how": "an active user (already loaded, or from the New user template)"
+    },
+    {
+      "field": "lines[].sku",
+      "must_exist": "ITEM",
+      "value": "FST-BLT-10",
+      "how": "New item template, or a loaded item"
+    }
+  ],
+  "caveats": [
+    "po_number is the key. Sending it again updates the PO; its received status is worked out from goods receipts.",
+    "line_amount = quantity × unit_price. total_amount = the line amounts plus tax plus freight_amount.",
+    "Freight is payable only if it is on the PO (freight_amount) or approved by the buyer in writing.",
+    "lines[].contract_number is optional. If that contract has no line for the SKU, the PO is still stored, with a note."
+  ],
+  "documents": [
+    {
+      "document_type": "PO",
+      "po_number": "PO-2026-0104",
+      "supplier_code": "SUP-004",
+      "buyer_email": "ananya.rao@orvane.example",
+      "order_date": "2026-12-16",
+      "currency": "INR",
+      "freight_amount": 0,
+      "total_amount": 29500.0,
+      "payment_terms_days": 30,
+      "status": "OPEN",
+      "lines": [
+        {
+          "line_number": 1,
+          "sku": "FST-BLT-10",
+          "contract_number": "CTR-2026-004",
+          "quantity": 2000,
+          "uom": "EA",
+          "unit_price": 12.5,
+          "tax_rate": 18,
+          "line_amount": 25000.0
+        }
+      ]
+    }
+  ]
+}

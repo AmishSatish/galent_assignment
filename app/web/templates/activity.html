@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block heading %}Activity &amp; audit log{% endblock %}
+{% block tools %}<button class="btn secondary sm" id="pause-btn"><svg class="i"><use href="#i-pause"/></svg>Pause</button>{% endblock %}
+{% block content %}
+<div class="fill-page">
+<div class="kpis kpis-4" id="kpis">
+  {% for i in range(4) %}<div class="card kpi"><span class="sk" style="width:50%"></span><span class="sk" style="width:35%;height:26px"></span><span class="sk" style="width:70%"></span></div>{% endfor %}
+</div>
+<div class="card fill-card">
+  <div class="filterbar" id="filters">
+    <div class="seg" id="channel-seg">
+      <button data-v="" class="active">All</button><button data-v="INTERNAL">ERP</button><button data-v="EXTERNAL">External</button>
+    </div>
+    <span class="sep"></span>
+    <select name="type" aria-label="Document type">
+      <option value="">All types</option>
+      <option value="INVOICE">Invoice</option><option value="EMAIL">Email</option><option value="PO">Purchase order</option>
+      <option value="GR">Goods receipt</option><option value="CONTRACT">Contract</option><option value="CONTRACT_AMENDMENT">Contract amendment</option>
+      <option value="SUPPLIER">Supplier</option><option value="SUPPLIER_CONTACT">Supplier contact</option><option value="ITEM">Item</option>
+      <option value="UOM_CONVERSION">Unit conversion</option><option value="MATCHING_RULE">Matching rule</option><option value="USER">User</option>
+      <option value="UNKNOWN">Unclassified</option>
+    </select>
+    <select name="status" aria-label="Status">
+      <option value="">All statuses</option><option value="PENDING">Queued</option><option value="PROCESSING">Processing</option>
+      <option value="PROCESSED">Processed</option><option value="REVIEW_REQUIRED">Needs review</option><option value="REJECTED">Rejected</option>
+      <option value="IRRELEVANT">Irrelevant</option><option value="FAILED">Failed</option>
+    </select>
+    <details class="more-filters"><summary>More</summary>
+      <div class="mf-body"><label>From <input type="date" name="date_from"></label><label>To <input type="date" name="date_to"></label></div>
+    </details>
+    <div class="right"><button class="btn ghost sm" id="reset-filters"><svg class="i"><use href="#i-x"/></svg>Reset</button></div>
+  </div>
+  <div class="table-wrap fill">
+    <table>
+      <thead><tr><th>When</th><th>Document</th><th>Status</th><th>Remarks</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="table-foot"><span id="total"></span><span class="muted small" id="updated"></span><button class="btn secondary sm" id="more" hidden>Load more</button></div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/activity.js"></script>{% endblock %}

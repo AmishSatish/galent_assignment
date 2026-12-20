@@ -1,0 +1,31 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "DF/2026/1158",
+  "invoice_date": "2026-12-15",
+  "supplier_name": "Dеccan Fastеners Pvt Ltd",
+  "supplier_code": "SUP-101",
+  "supplier_tax_id": "27AAECD4821K1Z5",
+  "bank_account": "50200077120931",
+  "ifsc_code": "HDFC0007712",
+  "contact_email": "accounts@deccanfasteners.example",
+  "po_number": "PO-2026-4126",
+  "currency": "INR",
+  "subtotal": 34000,
+  "freight_amount": 0,
+  "tax_amount": 6120,
+  "total_amount": 40120,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "FST-M16-NUT",
+      "description": "Hex nut M16, grade 8, zinc plated",
+      "quantity": 5000,
+      "uom": "EA",
+      "unit_price": 6.8,
+      "tax_rate": 18,
+      "line_amount": 34000
+    }
+  ]
+}

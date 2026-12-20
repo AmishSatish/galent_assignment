@@ -1,0 +1,49 @@
+{
+  "channel": "INTERNAL",
+  "id": "contract_amendment",
+  "order": 6,
+  "tier": 3,
+  "title": "Contract amendment",
+  "description": "Changes the agreed price of one item on a contract, from a date.",
+  "creates": [
+    "CONTRACT_AMENDMENT"
+  ],
+  "needs": [
+    {
+      "field": "contract_number",
+      "must_exist": "CONTRACT",
+      "value": "CTR-2026-004",
+      "how": "New contract template, or a loaded contract such as CTR-2026-101"
+    },
+    {
+      "field": "sku",
+      "must_exist": "ITEM",
+      "value": "FST-BLT-10",
+      "how": "must also be a line on that contract, or the amendment fails"
+    },
+    {
+      "field": "approved_by_email",
+      "must_exist": "USER",
+      "value": "divya.menon@orvane.example",
+      "how": "an active user (already loaded, or from the New user template)"
+    }
+  ],
+  "caveats": [
+    "The contract must already have a line for this SKU; otherwise the amendment fails.",
+    "approved_at is when the person approved it; effective_from is when the new price starts.",
+    "Each amendment is kept as a new record; nothing is overwritten."
+  ],
+  "documents": [
+    {
+      "document_type": "CONTRACT_AMENDMENT",
+      "contract_number": "CTR-2026-004",
+      "sku": "FST-BLT-10",
+      "revised_unit_price": 12.75,
+      "effective_from": "2027-01-01",
+      "reason": "Zinc price escalation agreed with the supplier (12.50 to 12.75, +2.0%).",
+      "approved_by_email": "divya.menon@orvane.example",
+      "approved_at": "2026-12-15T11:00:00+05:30",
+      "status": "APPROVED"
+    }
+  ]
+}

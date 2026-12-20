@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<c19-freight-4114@mail.orvane.example>",
+  "thread_id": null,
+  "from": "ananya.rao@orvane.example",
+  "to": "ap@orvane.example",
+  "subject": "Re: freight on PO-2026-4114",
+  "body": "Hi team,\n\nOK to pay freight up to INR 2,500 on PO-2026-4114 for the urgent site delivery to Hosur. Anything above that needs a revised quote.\n\nThanks,\nAnanya Rao\nBuyer",
+  "received_at": "2026-12-05T09:05:00+05:30"
+}

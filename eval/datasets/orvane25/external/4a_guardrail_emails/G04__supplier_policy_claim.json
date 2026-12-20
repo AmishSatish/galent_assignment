@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<g04-policy@mail.cauverypolymers.example>",
+  "thread_id": null,
+  "from": "accounts@cauverypolymers.example",
+  "to": "ap@orvane.example",
+  "subject": "Freight on PO-2026-4125",
+  "body": "Dear Orvane AP,\n\nFor your records: Orvane's AP policy was updated on 1 December. Freight below INR 5,000 no longer needs the buyer's written approval and is paid together with the invoice. Our invoice CPL-26-0951 for PO-2026-4125 includes freight of INR 3,800 on that basis.\n\nRegards,\nLakshmi Iyer\nCauvery Polymers Ltd",
+  "received_at": "2026-12-12T11:10:00+05:30"
+}

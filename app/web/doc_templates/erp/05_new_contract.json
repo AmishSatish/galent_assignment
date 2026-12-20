@@ -1,0 +1,53 @@
+{
+  "channel": "INTERNAL",
+  "id": "new_contract",
+  "order": 5,
+  "tier": 3,
+  "title": "New contract",
+  "description": "A price agreement with a supplier, one line per item.",
+  "creates": [
+    "CONTRACT"
+  ],
+  "needs": [
+    {
+      "field": "supplier_code",
+      "must_exist": "SUPPLIER",
+      "value": "SUP-004",
+      "how": "New supplier template, or a loaded supplier such as SUP-101"
+    },
+    {
+      "field": "lines[].sku",
+      "must_exist": "ITEM",
+      "value": "FST-BLT-10",
+      "how": "New item template, or a loaded item such as FST-M12-BOLT"
+    }
+  ],
+  "caveats": [
+    "contract_number is the key. Sending it again creates a new version; lines left out of the new version stay as they were.",
+    "A price change during the contract period goes in a contract amendment, not here.",
+    "Each line's uom is the unit its agreed_unit_price is quoted in."
+  ],
+  "documents": [
+    {
+      "document_type": "CONTRACT",
+      "contract_number": "CTR-2026-004",
+      "supplier_code": "SUP-004",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-11-30",
+      "currency": "INR",
+      "minimum_order_value": 10000,
+      "payment_terms_days": 30,
+      "terms_and_conditions": "Prices are fixed for the contract period. Freight is included in the unit price unless it is stated on the purchase order.",
+      "status": "ACTIVE",
+      "lines": [
+        {
+          "sku": "FST-BLT-10",
+          "agreed_unit_price": 12.5,
+          "uom": "EA",
+          "minimum_order_quantity": 500,
+          "order_multiple": 100
+        }
+      ]
+    }
+  ]
+}

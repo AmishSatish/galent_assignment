@@ -1,0 +1,26 @@
+{
+  "channel": "INTERNAL",
+  "id": "new_user",
+  "order": 3,
+  "tier": 1,
+  "title": "New user",
+  "description": "Adds an Orvane employee. Users approve amendments and appear as PO buyers.",
+  "creates": [
+    "USER"
+  ],
+  "needs": [],
+  "caveats": [
+    "email is the key. Sending an existing email updates that user.",
+    "role is one of AP_APPROVER, BUYER, WAREHOUSE_USER, SUPPLIER_MASTER, AUDITOR.",
+    "Only an active user can be a PO buyer or approve a contract amendment."
+  ],
+  "documents": [
+    {
+      "document_type": "USER",
+      "name": "Sana Kapoor",
+      "email": "sana.kapoor@orvane.example",
+      "role": "BUYER",
+      "is_active": true
+    }
+  ]
+}

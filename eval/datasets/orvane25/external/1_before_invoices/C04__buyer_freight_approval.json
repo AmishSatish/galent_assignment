@@ -1,0 +1,10 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<c04-freight-4104@mail.orvane.example>",
+  "thread_id": null,
+  "from": "farhan.qureshi@orvane.example",
+  "to": "ap@orvane.example",
+  "subject": "Freight approval for PO-2026-4104",
+  "body": "Hi AP team,\n\nMalabar Bearings shipped PO-2026-4104 by express road transport at our request because the line was down. I approve the freight charge of INR 3,500 on PO-2026-4104. Please process their invoice with this freight included.\n\nRegards,\nFarhan Qureshi\nBuyer, Orvane Industrial",
+  "received_at": "2026-12-01T10:15:00+05:30"
+}

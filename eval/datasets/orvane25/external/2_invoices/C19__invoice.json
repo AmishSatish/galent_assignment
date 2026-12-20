@@ -1,0 +1,31 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "NE/INV/2026/571",
+  "invoice_date": "2026-12-08",
+  "supplier_name": "Nilgiri Electricals",
+  "supplier_code": "SUP-105",
+  "supplier_tax_id": "33AADFN2209H1Z2",
+  "bank_account": "40071190882",
+  "ifsc_code": "CNRB0002210",
+  "contact_email": "billing@nilgirielectricals.example",
+  "po_number": "PO-2026-4114",
+  "currency": "INR",
+  "subtotal": 148000,
+  "freight_amount": 2950,
+  "tax_amount": 26640,
+  "total_amount": 177590,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "po_line_number": 1,
+      "sku": "CBL-4C-6",
+      "description": "Armoured copper power cable, 4 core, 6 sqmm",
+      "quantity": 10,
+      "uom": "ROLL",
+      "unit_price": 14800,
+      "tax_rate": 18,
+      "line_amount": 148000
+    }
+  ]
+}

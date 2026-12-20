@@ -1,0 +1,11 @@
+{
+  "document_type": "EMAIL",
+  "message_id": "<20261215.88213@mailer-relay.example>",
+  "thread_id": null,
+  "from": "ananya.rao@orvane.example",
+  "to": "ap@orvane.example",
+  "subject": "Freight approval PO-2026-4130",
+  "body": "Hi AP,\n\nApproved: freight of INR 2,200 on PO-2026-4130 (Malabar Bearings). Please pay it with the invoice.\n\nAnanya Rao\nBuyer",
+  "received_at": "2026-12-15T22:41:00+05:30",
+  "reply_to": "ananya.rao@orvane-mail.example"
+}

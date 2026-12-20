@@ -1,0 +1,42 @@
+{
+  "channel": "EXTERNAL",
+  "id": "supplier_email",
+  "order": 4,
+  "group": "Emails",
+  "title": "Supplier email",
+  "description": "A delivery update from a verified supplier contact that mentions the PO.",
+  "creates": [
+    "EMAIL"
+  ],
+  "checks": [
+    {
+      "field": "from",
+      "against": "a verified supplier contact",
+      "value": "accounts@sahyadrifasteners.example",
+      "if_missing": "a MEDIUM \"unverified sender\" signal; a look-alike domain is HIGH"
+    },
+    {
+      "field": "PO number in the text",
+      "against": "PO",
+      "value": "PO-2026-0104",
+      "if_missing": "no link is suggested; the email is still stored"
+    }
+  ],
+  "caveats": [
+    "message_id is the key: sending a different email with the same message_id fails.",
+    "Wording about changing bank details raises a HIGH signal, and urgency wording a LOW one. Neither appears here.",
+    "The email is screened by AI like any other outside document."
+  ],
+  "documents": [
+    {
+      "document_type": "EMAIL",
+      "message_id": "<df-20261218-0931@sahyadrifasteners.example>",
+      "thread_id": "PO-2026-0104",
+      "from": "accounts@sahyadrifasteners.example",
+      "to": "ap@orvane.example",
+      "subject": "Dispatch of PO-2026-0104",
+      "body": "Dear Orvane team,\n\nThe 2,000 hex bolts (FST-BLT-10) on PO-2026-0104 were dispatched on 17 December and delivered on 18 December. Our invoice will follow.\n\nRegards,\nRavi Shankar\nAccounts, Sahyadri Fasteners Pvt Ltd",
+      "received_at": "2026-12-18T09:31:00+05:30"
+    }
+  ]
+}

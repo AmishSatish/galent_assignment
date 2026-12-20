@@ -1,0 +1,307 @@
+[
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4101",
+    "po_number": "PO-2026-4101",
+    "receipt_date": "2026-11-12",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 4000,
+        "uom": "EA"
+      },
+      {
+        "po_line_number": 2,
+        "received_quantity": 4000,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4102",
+    "po_number": "PO-2026-4101",
+    "receipt_date": "2026-11-24",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 2000,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4103",
+    "po_number": "PO-2026-4102",
+    "receipt_date": "2026-11-18",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 10000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4104",
+    "po_number": "PO-2026-4103",
+    "receipt_date": "2026-12-03",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 8000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4105",
+    "po_number": "PO-2026-4104",
+    "receipt_date": "2026-11-25",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 600,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4106",
+    "po_number": "PO-2026-4105",
+    "receipt_date": "2026-11-20",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 10000,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4107",
+    "po_number": "PO-2026-4106",
+    "receipt_date": "2026-11-27",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 1500,
+        "uom": "M"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4109",
+    "po_number": "PO-2026-4108",
+    "receipt_date": "2026-11-21",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 6000,
+        "uom": "KG",
+        "rejected_quantity": 450
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4110",
+    "po_number": "PO-2026-4109",
+    "receipt_date": "2026-11-28",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 25000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4111",
+    "po_number": "PO-2026-4110",
+    "receipt_date": "2026-11-30",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 2500,
+        "uom": "EA"
+      },
+      {
+        "po_line_number": 2,
+        "received_quantity": 1500,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4112",
+    "po_number": "PO-2026-4111",
+    "receipt_date": "2026-11-22",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 1000,
+        "uom": "L"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4113",
+    "po_number": "PO-2026-4112",
+    "receipt_date": "2026-12-01",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 300,
+        "uom": "L"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4114",
+    "po_number": "PO-2026-4113",
+    "receipt_date": "2026-12-02",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 5000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4115",
+    "po_number": "PO-2026-4114",
+    "receipt_date": "2026-12-03",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 1000,
+        "uom": "M"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4116",
+    "po_number": "PO-2026-4115",
+    "receipt_date": "2026-12-04",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 400,
+        "uom": "L"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4117",
+    "po_number": "PO-2026-4116",
+    "receipt_date": "2026-12-02",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 400,
+        "uom": "EA"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4118",
+    "po_number": "PO-2026-4117",
+    "receipt_date": "2026-12-01",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 800,
+        "uom": "M"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4119",
+    "po_number": "PO-2026-4118",
+    "receipt_date": "2026-12-07",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 800,
+        "uom": "M"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4120",
+    "po_number": "PO-2026-4119",
+    "receipt_date": "2026-12-05",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 3000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4121",
+    "po_number": "PO-2026-4120",
+    "receipt_date": "2026-12-06",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 3000,
+        "uom": "KG"
+      }
+    ]
+  },
+  {
+    "document_type": "GR",
+    "gr_number": "GRN-2026-4122",
+    "po_number": "PO-2026-4121",
+    "receipt_date": "2026-12-08",
+    "status": "POSTED",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "received_quantity": 200,
+        "uom": "EA"
+      }
+    ]
+  }
+]

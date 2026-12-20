@@ -1,0 +1,149 @@
+[
+  {
+    "document_type": "ITEM",
+    "sku": "FST-M12-BOLT",
+    "item_name": "Hex bolt M12x50 8.8",
+    "description": "Hex head bolt M12 x 50 mm, grade 8.8, zinc plated",
+    "base_uom": "EA"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "FST-M12-BOLT",
+    "from_uom": "BOX",
+    "to_uom": "EA",
+    "conversion_factor": 100
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "FST-M16-NUT",
+    "item_name": "Hex nut M16 grade 8",
+    "description": "Hex nut M16, grade 8, zinc plated",
+    "base_uom": "EA"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "FST-M16-NUT",
+    "from_uom": "BOX",
+    "to_uom": "EA",
+    "conversion_factor": 200
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "STL-TMT-12",
+    "item_name": "TMT rod 12 mm Fe500D",
+    "description": "TMT steel rod 12 mm Fe500D, IS 1786",
+    "base_uom": "KG"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "STL-TMT-12",
+    "from_uom": "MT",
+    "to_uom": "KG",
+    "conversion_factor": 1000
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "STL-TMT-16",
+    "item_name": "TMT rod 16 mm Fe500D",
+    "description": "TMT steel rod 16 mm Fe500D, IS 1786",
+    "base_uom": "KG"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "STL-TMT-16",
+    "from_uom": "MT",
+    "to_uom": "KG",
+    "conversion_factor": 1000
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "PNT-EPX-GRY",
+    "item_name": "Epoxy primer grey",
+    "description": "Two-pack epoxy zinc phosphate primer, grey",
+    "base_uom": "L"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "PNT-EPX-GRY",
+    "from_uom": "PAIL",
+    "to_uom": "L",
+    "conversion_factor": 20
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "PNT-PU-BLU",
+    "item_name": "PU enamel blue RAL 5015",
+    "description": "Polyurethane enamel, sky blue RAL 5015",
+    "base_uom": "L"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "PNT-PU-BLU",
+    "from_uom": "PAIL",
+    "to_uom": "L",
+    "conversion_factor": 20
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "PLY-HDPE-GR",
+    "item_name": "HDPE granules injection grade",
+    "description": "HDPE granules, injection moulding grade, MFI 8",
+    "base_uom": "KG"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "PLY-HDPE-GR",
+    "from_uom": "BAG",
+    "to_uom": "KG",
+    "conversion_factor": 25
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "CBL-4C-6",
+    "item_name": "Armoured cable 4C x 6 sqmm",
+    "description": "Armoured copper power cable, 4 core, 6 sqmm",
+    "base_uom": "M"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "CBL-4C-6",
+    "from_uom": "ROLL",
+    "to_uom": "M",
+    "conversion_factor": 100
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "CBL-4C-10",
+    "item_name": "Armoured cable 4C x 10 sqmm",
+    "description": "Armoured copper power cable, 4 core, 10 sqmm",
+    "base_uom": "M"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "CBL-4C-10",
+    "from_uom": "ROLL",
+    "to_uom": "M",
+    "conversion_factor": 100
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "BRG-6205",
+    "item_name": "Ball bearing 6205-2RS",
+    "description": "Deep groove ball bearing 6205-2RS, sealed",
+    "base_uom": "EA"
+  },
+  {
+    "document_type": "UOM_CONVERSION",
+    "sku": "BRG-6205",
+    "from_uom": "BOX",
+    "to_uom": "EA",
+    "conversion_factor": 10
+  },
+  {
+    "document_type": "ITEM",
+    "sku": "BRG-6305",
+    "item_name": "Ball bearing 6305-2RS",
+    "description": "Deep groove ball bearing 6305-2RS, sealed",
+    "base_uom": "EA"
+  }
+]

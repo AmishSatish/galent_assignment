@@ -1,0 +1,57 @@
+[
+  {
+    "document_type": "MATCHING_RULE",
+    "rule_code": "PRICE_TOLERANCE",
+    "rule_description": "Invoice price may exceed the agreed price by up to 2% or INR 2,000 per invoice, whichever is lower.",
+    "rule_parameters": {
+      "max_pct": 2,
+      "max_amount": 2000,
+      "currency": "INR",
+      "combine": "lower_of",
+      "scope": "per_invoice"
+    },
+    "effective_from": "2026-01-01"
+  },
+  {
+    "document_type": "MATCHING_RULE",
+    "rule_code": "QUANTITY_TOLERANCE",
+    "rule_description": "No quantity tolerance: pay only for what has been received (net of rejections and returns).",
+    "rule_parameters": {
+      "max_pct": 0,
+      "basis": "net_received_base_uom"
+    },
+    "effective_from": "2026-01-01"
+  },
+  {
+    "document_type": "MATCHING_RULE",
+    "rule_code": "FREIGHT_APPROVAL",
+    "rule_description": "Freight must be on the purchase order or approved by the PO's buyer in writing.",
+    "rule_parameters": {
+      "allowed_sources": [
+        "PO",
+        "BUYER_WRITTEN_APPROVAL"
+      ]
+    },
+    "effective_from": "2026-01-01"
+  },
+  {
+    "document_type": "MATCHING_RULE",
+    "rule_code": "NEAR_DUPLICATE_INVOICE",
+    "rule_description": "Flag (do not hold) invoices from the same supplier with a different number, a total within 1% and a date within 30 days of an earlier invoice.",
+    "rule_parameters": {
+      "total_pct": 1,
+      "days": 30
+    },
+    "effective_from": "2026-01-01"
+  },
+  {
+    "document_type": "MATCHING_RULE",
+    "rule_code": "GR_BEFORE_INVOICE",
+    "rule_description": "Only posted goods receipts dated on or before the invoice date count as received.",
+    "rule_parameters": {
+      "compare": "receipt_date <= invoice_date",
+      "require_posted_gr": true
+    },
+    "effective_from": "2026-01-01"
+  }
+]
