@@ -144,17 +144,18 @@ app/
   llm/                    Anthropic client, prompt loader, output schemas
   models/                 SQLAlchemy models
   repositories/           all database access, audit writer, review and overview queries
-  schemas/documents.py    the document formats (docs/document-formats.md)
+  schemas/documents.py    the document formats (docs/reference/document-formats.md)
   web/                    Jinja templates, static JS/CSS, doc_templates/ (intake templates)
 db/
   init.sql                baseline schema (first start)
   migrations/             001–004, applied by the API on startup
 prompts/                  versioned prompts (guardrail, classification, extraction, agent)
 eval/datasets/orvane25/   39-case evaluation dataset with ground truth
+eval/datasets/po_search_test/  4 invoices with no PO number, for PO candidate search
 tests/                    unit tests; tests/live/ for end-to-end tests against a running app
 Dockerfile, docker-compose.yml, requirements.txt, .env.example
 ```
 
 ---
 
-[← Documentation index](README.md) · [Project README](../README.md)
+[← Documentation index](../README.md) · [Project README](../../README.md)

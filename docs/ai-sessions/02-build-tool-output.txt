@@ -1,0 +1,832 @@
+=== templates/_upload.html
+<div class="card" id="upload-card" data-channel="{{ channel }}">
+  <div class="tabs" role="tablist">
+    <button class="active" data-tab="files">Upload files</button>
+    <button data-tab="paste">Paste JSON</button>
+  </div>
+  <div data-pane="files">
+    <div class="dropzone" id="dropzone" tabindex="0">
+      <strong>Drop .json files here</strong> or click to choose.<br>
+      <span class="muted">Up to 200 files and 10 MB per upload. Each file can hold one document, an array, or <code>{"documents": [...]}</code>.</span>
+      <input type="file" id="file-input" accept=".json,application/json" multiple hidden>
+    </div>
+    <ul class="file-list" id="file-list"></ul>
+  </div>
+  <div data-pane="paste" hidden>
+    <textarea class="paste mono" id="paste-input" placeholder='{"document_type": "...", ...}'></textarea>
+    <div id="paste-status" class="muted"></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="submit-btn" disabled>Submit</button>
+    <button class="btn secondary" id="clear-btn">Clear</button>
+    <span id="upload-status" class="muted"></span>
+  </div>
+</div>
+
+<div class="card" id="batch-card" hidden>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <h2 style="margin:0">Batch progress</h2>
+    <span id="batch-meta" class="muted"></span>
+    <span class="live" id="batch-live"><span class="dot"></span><span>Live</span></span>
+  </div>
+  <div class="summary-bar" id="batch-summary"></div>
+  <div class="table-wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>File</th><th>Status</th><th>Type</th><th>Guardrail</th><th>Risk</th><th>Remarks</th></tr></thead>
+      <tbody id="batch-rows"></tbody>
+    </table>
+  </div>
+</div>
+=== templates/activity.html
+{% extends "base.html" %}
+{% block content %}
+<h1>Activity &amp; audit log</h1>
+<p class="subtitle">Every record from both channels: what happened to it, who or what decided, and why. Click a row for the full timeline.</p>
+<div class="card">
+  <div class="filters" id="filters">
+    <label>Channel
+      <select name="channel"><option value="">All</option><option>INTERNAL</option><option>EXTERNAL</option></select>
+    </label>
+    <label>Type
+      <select name="type">
+        <option value="">All</option>
+        <option>INVOICE</option><option>EMAIL</option><option>PO</option><option>GR</option><option>CONTRACT</option>
+        <option>CONTRACT_AMENDMENT</option><option>SUPPLIER</option><option>SUPPLIER_CONTACT</option><option>ITEM</option>
+        <option>UOM_CONVERSION</option><option>MATCHING_RULE</option><option>USER</option><option>UNKNOWN</option>
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">All</option><option>PENDING</option><option>PROCESSING</option><option>PROCESSED</option>
+        <option>REVIEW_REQUIRED</option><option>REJECTED</option><option>IRRELEVANT</option><option>FAILED</option>
+      </select>
+    </label>
+    <label>Risk
+      <select name="risk"><option value="">All</option><option value="HIGH">HIGH</option><option value="HIGH,MEDIUM">MEDIUM or higher</option><option value="LOW,MEDIUM,HIGH">Any signal</option></select>
+    </label>
+    <label>From <input type="date" name="date_from"></label>
+    <label>To <input type="date" name="date_to"></label>
+    <button class="btn secondary small" id="reset-filters">Reset</button>
+    <span class="live" id="live"><span class="dot"></span><span id="live-text">Live</span>
+      <button class="btn secondary small" id="live-toggle">Pause</button></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Received</th><th>Channel</th><th>Type</th><th>Status</th><th>Guardrail</th><th>Decided by</th>
+        <th>Risk / signals</th><th>File</th><th>Remarks</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager"><span id="total"></span><button class="btn secondary small" id="more" hidden>Load more</button></div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/activity.js"></script>{% endblock %}
+=== templates/base.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Orvane AP Intake</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-page="{{ page }}">
+  <header class="topbar">
+    <div class="brand">Orvane Industrial <small>Invoice exception agent · Phase 1</small></div>
+    <nav class="nav">
+      <a href="/erp" class="{{ 'active' if page == 'erp' }}">ERP intake</a>
+      <a href="/intake" class="{{ 'active' if page == 'intake' }}">External intake</a>
+      <a href="/activity" class="{{ 'active' if page == 'activity' }}">Activity &amp; audit log</a>
+      <a href="/review" class="{{ 'active' if page == 'review' }}">Review queue <span class="count" id="review-count"></span></a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="overlay" id="panel-overlay"></div>
+  <aside class="panel" id="record-panel" aria-hidden="true">
+    <header>
+      <div>
+        <h3 id="panel-title">Record</h3>
+        <div id="panel-sub" class="muted"></div>
+      </div>
+      <button class="btn secondary small" id="panel-close">Close</button>
+    </header>
+    <div class="body" id="panel-body"></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/static/nav.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+=== templates/erp_intake.html
+{% extends "base.html" %}
+{% block content %}
+<h1>ERP intake</h1>
+<p class="subtitle">Master data, purchase orders, goods receipts, contracts and amendments from Orvane's own ERP.</p>
+<div class="trust trusted">
+  <div>
+    <strong>Trusted internal feed: strict schema, no AI.</strong>
+    Every document needs a <code>document_type</code> and must match Orvane's format exactly; anything else fails with the validation errors.
+    Code checks still run (script tags, bad numbers). Changes to supplier bank, IFSC or tax ID are held for supplier-master approval.
+    See <code>samples/FIELD_GUIDE.md</code>.
+  </div>
+</div>
+{% set channel = "INTERNAL" %}
+{% include "_upload.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/upload.js"></script>{% endblock %}
+=== templates/external_intake.html
+{% extends "base.html" %}
+{% block content %}
+<h1>External intake</h1>
+<p class="subtitle">Supplier invoices, emails from the shared mailbox, and anything else that needs verification.</p>
+<div class="trust untrusted">
+  <div>
+    <strong>Untrusted input: everything is screened.</strong>
+    Exact copies are detected, code checks and a two-stage AI guardrail screen each document, then it is classified and stored.
+    Master data sent here is never applied; it is held as evidence. Nothing is deleted: rejected and irrelevant inputs stay in the audit log.
+  </div>
+</div>
+{% set channel = "EXTERNAL" %}
+{% include "_upload.html" %}
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/upload.js"></script>{% endblock %}
+=== templates/review.html
+{% extends "base.html" %}
+{% block content %}
+<h1>Review queue</h1>
+<p class="subtitle">Cases the pipeline would not decide alone. Riskiest first, then oldest. Every action needs a note and is recorded in the audit log with your name.</p>
+<div class="reviewer-bar">
+  <label for="reviewer"><strong>Your name</strong></label>
+  <input type="text" id="reviewer" placeholder="Name recorded on every action" maxlength="100">
+  <span class="muted">Kept for this browser session. No login in this demo.</span>
+</div>
+<div class="queue-tabs" id="queue-tabs">
+  <button data-q="guardrail" class="active">Guardrail review<span class="n"></span></button>
+  <button data-q="duplicates">Possible duplicate<span class="n"></span></button>
+  <button data-q="master_data">Master data change<span class="n"></span></button>
+  <button data-q="extraction">Incomplete extraction<span class="n"></span></button>
+  <button data-q="signals">Risk signals<span class="n"></span></button>
+  <button data-q="agent" disabled title="Phase 2">Agent decisions (Phase 2)</button>
+</div>
+<div id="queue-help" class="muted" style="margin-bottom:12px"></div>
+<div id="queue"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/review.js"></script>{% endblock %}
+=== static/activity.js
+// Activity & audit log: filters, paging, live updates every 3 seconds.
+import { api, badge, esc, every, fmtTime, signalChips } from "/static/api.js";
+import { openRecord } from "/static/panel.js";
+
+const tbody = document.getElementById("rows");
+const filtersEl = document.getElementById("filters");
+const moreBtn = document.getElementById("more");
+const totalEl = document.getElementById("total");
+const liveEl = document.getElementById("live");
+const liveText = document.getElementById("live-text");
+const liveToggle = document.getElementById("live-toggle");
+
+let rows = new Map();     // record_id -> summary (display order kept in `order`)
+let order = [];
+let cursor = null;
+let lastUpdated = null;    // max updated_at seen
+let paused = false;
+const OVERLAP_MS = 15000;  // re-ask for a window, so concurrent commits are never missed
+
+function params() {
+  const p = new URLSearchParams();
+  filtersEl.querySelectorAll("select, input").forEach(el => {
+    if (!el.value) return;
+    if (el.name === "date_from") p.set("date_from", new Date(el.value + "T00:00:00").toISOString());
+    else if (el.name === "date_to") p.set("date_to", new Date(el.value + "T23:59:59").toISOString());
+    else p.set(el.name, el.value);
+  });
+  return p;
+}
+
+function rowHtml(r) {
+  return `<tr data-id="${r.record_id}">
+    <td>${esc(fmtTime(r.ingested_at))}</td><td>${badge(r.source_channel)}</td><td>${esc(r.record_type)}</td>
+    <td>${badge(r.processing_status)}${r.review_reason ? `<div class="chip">${esc(r.review_reason.replaceAll("_", " "))}</div>` : ""}</td>
+    <td>${badge(r.guardrail_status)}</td>
+    <td>${esc(r.decided_by || "")}${r.classification_method ? `<div class="chip">class: ${esc(r.classification_method)}</div>` : ""}</td>
+    <td>${badge(r.risk_level)} ${signalChips(r.signal_codes)}</td>
+    <td>${esc(r.source_filename || "")}</td><td class="wrap">${esc(r.processing_remarks || "")}</td></tr>`;
+}
+
+function track(items) {
+  items.forEach(r => { if (!lastUpdated || r.updated_at > lastUpdated) lastUpdated = r.updated_at; });
+}
+
+function draw(flash = new Set()) {
+  if (!order.length) { tbody.innerHTML = '<tr><td colspan="9" class="empty">No records match these filters.</td></tr>'; return; }
+  tbody.innerHTML = order.map(id => rowHtml(rows.get(id))).join("");
+  tbody.querySelectorAll("tr[data-id]").forEach(tr => {
+    if (flash.has(tr.dataset.id)) tr.classList.add("flash");
+    tr.addEventListener("click", () => openRecord(tr.dataset.id, poll));
+  });
+}
+
+async function loadFirst() {
+  rows = new Map(); order = []; cursor = null; lastUpdated = null;
+  const p = params(); p.set("limit", "50");
+  const data = await api.get(`/api/v1/records?${p}`);
+  data.items.forEach(r => { rows.set(r.record_id, r); order.push(r.record_id); });
+  track(data.items);
+  cursor = data.next_cursor;
+  moreBtn.hidden = !cursor;
+  totalEl.textContent = `${data.total} record(s)`;
+  draw();
+}
+
+async function loadMore() {
+  const p = params(); p.set("limit", "50"); p.set("cursor", cursor);
+  const data = await api.get(`/api/v1/records?${p}`);
+  data.items.forEach(r => { if (!rows.has(r.record_id)) order.push(r.record_id); rows.set(r.record_id, r); });
+  track(data.items);
+  cursor = data.next_cursor;
+  moreBtn.hidden = !cursor;
+  draw();
+}
+
+async function poll() {
+  if (paused || !lastUpdated) { if (!lastUpdated && !paused) await loadFirst(); return; }
+  const p = params();
+  p.set("updated_since", new Date(new Date(lastUpdated).getTime() - OVERLAP_MS).toISOString());
+  const data = await api.get(`/api/v1/records?${p}`);
+  const flash = new Set();
+  const newOnes = [];
+  data.items.forEach(r => {
+    const old = rows.get(r.record_id);
+    if (!old) { newOnes.push(r); flash.add(r.record_id); }
+    else if (old.updated_at !== r.updated_at) flash.add(r.record_id);
+    rows.set(r.record_id, r);
+  });
+  newOnes.sort((a, b) => (a.ingested_at < b.ingested_at ? 1 : -1)).reverse().forEach(r => order.unshift(r.record_id));
+  track(data.items);
+  totalEl.textContent = `${data.total} record(s)`;
+  if (flash.size) draw(flash);
+}
+
+filtersEl.querySelectorAll("select, input").forEach(el => el.addEventListener("change", () => loadFirst().catch(console.error)));
+document.getElementById("reset-filters").addEventListener("click", () => {
+  filtersEl.querySelectorAll("select, input").forEach(el => (el.value = ""));
+  loadFirst();
+});
+moreBtn.addEventListener("click", loadMore);
+liveToggle.addEventListener("click", () => {
+  paused = !paused;
+  liveEl.classList.toggle("paused", paused);
+  liveText.textContent = paused ? "Paused" : "Live";
+  liveToggle.textContent = paused ? "Resume" : "Pause";
+  if (!paused) poll();
+});
+
+// Deep link: /activity?record=<id>
+const deep = new URLSearchParams(location.search).get("record");
+loadFirst().then(() => { if (deep) openRecord(deep, poll); });
+every(poll);
+=== static/api.js
+// Thin API client + shared UI helpers. All business logic lives in the API.
+
+export const FINAL = new Set(["PROCESSED", "IRRELEVANT", "REJECTED", "FAILED", "REVIEW_REQUIRED"]);
+export const POLL_MS = 3000;
+
+async function handle(res) {
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = { detail: text }; }
+  if (!res.ok) {
+    const detail = data && data.detail;
+    const msg = Array.isArray(detail) ? detail.map(d => `${(d.loc || []).join(".")}: ${d.msg}`).join("; ") : (detail || res.statusText);
+    throw new Error(msg);
+  }
+  return data;
+}
+
+export const api = {
+  get: (url) => fetch(url).then(handle),
+  post: (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(handle),
+  postRaw: (url, text, filename) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Filename": filename }, body: text }).then(handle),
+  postFiles: (url, files) => {
+    const form = new FormData();
+    files.forEach(f => form.append("files", f, f.name));
+    return fetch(url, { method: "POST", body: form }).then(handle);
+  },
+};
+
+export function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+export function badge(value, label) {
+  if (!value) return "";
+  const spin = value === "PROCESSING" ? '<span class="spinner"></span>' : "";
+  return `<span class="badge ${esc(value)}">${spin}${esc(label ?? value.replaceAll("_", " "))}</span>`;
+}
+
+export function fmtTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+export function toast(message, isError = false) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.className = "toast show" + (isError ? " error" : "");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => (el.className = "toast"), 3500);
+}
+
+// Reviewer name: kept for this browser session (sessionStorage), recorded on every human action.
+export const reviewer = {
+  get: () => sessionStorage.getItem("orvane.reviewer") || "",
+  set: (name) => sessionStorage.setItem("orvane.reviewer", name.trim()),
+  require() {
+    let name = this.get();
+    if (!name) {
+      name = (prompt("Your name (recorded in the audit log for this action):") || "").trim();
+      if (name) this.set(name);
+    }
+    return name;
+  },
+};
+
+// Poll every POLL_MS; skip while the tab is hidden.
+export function every(fn, ms = POLL_MS) {
+  let stopped = false;
+  let timer = null;
+  const tick = async () => {
+    if (stopped) return;
+    if (!document.hidden) {
+      try { await fn(); } catch (e) { console.warn(e); }
+    }
+    timer = setTimeout(tick, ms);
+  };
+  timer = setTimeout(tick, ms);
+  return () => { stopped = true; clearTimeout(timer); };
+}
+
+export function signalChips(codes) {
+  return (codes || []).map(c => `<span class="chip sig">${esc(c.replaceAll("_", " "))}</span>`).join("");
+}
+=== static/nav.js
+import { api, every } from "/static/api.js";
+
+const el = document.getElementById("review-count");
+
+async function refresh() {
+  const stats = await api.get("/api/v1/stats");
+  const held = Object.values(stats.review_by_reason || {}).reduce((a, b) => a + b, 0);
+  el.textContent = held ? String(held) : "";
+  el.title = `${held} record(s) held for review, ${stats.open_signals} open risk signal(s)`;
+}
+
+refresh().catch(() => {});
+every(refresh);
+=== static/panel.js
+// Record side panel: decision summary, signals, timeline (live), payload.
+import { api, badge, esc, every, FINAL, fmtTime, reviewer, signalChips, toast } from "/static/api.js";
+
+const panel = document.getElementById("record-panel");
+const overlay = document.getElementById("panel-overlay");
+const body = document.getElementById("panel-body");
+const title = document.getElementById("panel-title");
+const sub = document.getElementById("panel-sub");
+
+let current = null;   // record id
+let stopPoll = null;
+let lastAudit = null;
+let onChange = null;
+
+function close() {
+  panel.classList.remove("open");
+  overlay.classList.remove("open");
+  if (stopPoll) stopPoll();
+  current = null;
+}
+document.getElementById("panel-close").addEventListener("click", close);
+overlay.addEventListener("click", close);
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+const ACTION_LABELS = {
+  INTAKE_RECEIVED: "Received", DUPLICATE_SUBMISSION: "Duplicate submission (exact copy)", INTAKE_REJECTED: "Rejected at intake",
+  PROCESSING_STARTED: "Processing started", GUARDRAIL_LAYER_A: "Guardrail · code checks (Layer A)",
+  SCHEMA_MATCH: "Schema match (code)", SCHEMA_VALIDATION: "Strict schema validation",
+  GUARDRAIL_STAGE1: "Guardrail · stage 1 (Haiku)", GUARDRAIL_STAGE2: "Guardrail · stage 2 (Opus)",
+  GUARDRAIL_DECISION: "Guardrail decision", CLASSIFICATION_LLM: "Classification (LLM)", CLASSIFIED: "Classified",
+  EXTRACTION_LLM: "Extraction (LLM)", EXTRACTION_VERIFIED: "Extraction checked against payload",
+  PERSISTED: "Stored", HELD_FOR_REVIEW: "Held for review", PROCESSING_FINISHED: "Finished",
+  DEPENDENCY_WAIT: "Waiting for parent record", DEPENDENCY_MISSING: "Parent record never arrived",
+  RISK_SIGNAL_RAISED: "Risk signal raised", PIPELINE_ERROR: "Pipeline error", PERSIST_FAILED: "Could not store",
+};
+
+function describe(a) {
+  const d = a.details || {};
+  switch (a.action) {
+    case "GUARDRAIL_LAYER_A": {
+      const hard = (d.hard || []).map(f => f.code), soft = (d.soft || []).map(f => f.code);
+      return hard.length ? `Hard failures: ${hard.join(", ")}` : soft.length ? `Soft flags: ${[...new Set(soft)].join(", ")}` : "No findings";
+    }
+    case "SCHEMA_MATCH": return d.chosen_type ? `Matched ${d.chosen_type}` + (d.removed_keys?.length ? ` · ignored keys: ${d.removed_keys.join(", ")}` : "")
+      : d.matched_types?.length ? `Ambiguous: ${d.matched_types.join(", ")}` : "No schema matched";
+    case "SCHEMA_VALIDATION": return d.valid ? `Valid ${d.document_type}` : `Invalid: ${(d.errors || []).map(e => `${e.loc}: ${e.msg}`).slice(0, 3).join("; ")}`;
+    case "GUARDRAIL_STAGE1": case "GUARDRAIL_STAGE2": case "CLASSIFICATION_LLM": case "EXTRACTION_LLM": {
+      const o = d.output || {};
+      const v = o.verdict ? `${o.verdict} (${Number(o.confidence).toFixed(2)})` : o.document_type ? `${o.document_type} (${Number(o.confidence).toFixed(2)})` : "";
+      const cost = `${d.model} · ${d.latency_ms} ms · ${d.input_tokens}+${d.output_tokens} tokens · $${Number(d.cost_usd).toFixed(5)}`;
+      return d.error ? `Error: ${d.error} · ${cost}` : `${v} ${o.summary || o.reason || ""} · ${cost}`;
+    }
+    case "GUARDRAIL_DECISION": return `${d.decision} by ${d.decided_by}: ${d.reason || ""}` + (d.explanation ? ` · ${d.explanation}` : "");
+    case "CLASSIFIED": return `${d.document_type} via ${d.method}` + (d.reason ? ` · ${d.reason}` : "");
+    case "EXTRACTION_VERIFIED": return (d.problems || d.errors || []).length ? `Problems: ${(d.problems || d.errors).map(p => p.field || p.loc).join(", ")}` : "All amounts and IDs found in the payload";
+    case "PERSISTED": case "HELD_FOR_REVIEW": return d.remarks || "";
+    case "PROCESSING_FINISHED": return `${d.status}: ${d.remarks || ""}`;
+    case "RISK_SIGNAL_RAISED": return `${d.severity} ${d.signal_code}: ${d.explanation}`;
+    case "DEPENDENCY_WAIT": return `Missing ${d.missing}; retry in ${d.retry_in_seconds}s (attempt ${d.attempt})`;
+    default: return d.note || d.remarks || d.error || d.missing || (d.filename ? `${d.filename}` : "");
+  }
+}
+
+function timelineItem(a) {
+  const bad = /REJECT|FAILED|ERROR|MISSING/.test(a.action) || (a.details?.decision === "REJECT");
+  const extra = (a.before_value || a.after_value || a.details) ? `<details><summary>details</summary><pre class="json">${esc(JSON.stringify({ details: a.details, before: a.before_value, after: a.after_value }, null, 2))}</pre></details>` : "";
+  return `<li class="${esc(a.actor_type)}${bad ? " bad" : ""}">
+    <div class="t-head"><span class="t-action">${esc(ACTION_LABELS[a.action] || a.action)}</span>
+      <span class="chip">${esc(a.actor_type === "HUMAN" ? a.actor_id : a.actor_type === "AI_AGENT" ? a.actor_id : "system")}</span>
+      <span class="t-time">${esc(fmtTime(a.created_at))}</span></div>
+    <div class="t-body">${esc(describe(a))}</div>${extra}</li>`;
+}
+
+function signalCard(s) {
+  const actions = s.status === "OPEN" ? `<div class="s-actions">
+      <input type="text" placeholder="Note (required)" data-note="${s.signal_id}" style="flex:1">
+      <button class="btn small secondary" data-sig="${s.signal_id}" data-act="ACKNOWLEDGE">Acknowledge</button>
+      <button class="btn small secondary" data-sig="${s.signal_id}" data-act="DISMISS">Dismiss</button></div>`
+    : `<div class="muted">${esc(s.status)} by ${esc(s.reviewed_by)} · ${esc(s.review_note || "")}</div>`;
+  return `<div class="signal ${esc(s.severity)}"><div class="s-head">${badge(s.severity)}<strong>${esc(s.signal_code.replaceAll("_", " "))}</strong>
+    <span class="chip">${esc(s.source)} · ${esc(s.detector)}</span></div>
+    <div>${esc(s.explanation)}</div>${actions}</div>`;
+}
+
+function decisionSummary(r) {
+  const g = r.guardrail_details || {}, dec = g.decision || {}, c = r.classification_details || {};
+  const rows = [];
+  if (dec.decision) rows.push(["Guardrail", `${dec.decision} · decided by ${dec.decided_by}`]);
+  if (dec.reason) rows.push(["Reason", dec.reason]);
+  if (dec.escalated !== undefined) rows.push(["Escalated to Opus", dec.escalated ? `Yes: ${dec.escalation_reason || ""}` : "No"]);
+  if (g.scope) rows.push(["AI was shown", g.scope]);
+  (dec.verified_suspicions || []).forEach(s => rows.push(["Verified evidence", `“${s.quoted_text}” (${s.field_path}): ${s.explanation}`]));
+  (dec.unverified_suspicions || []).forEach(s => rows.push(["Unverified claim", `“${s.quoted_text}” (not found in payload)`]));
+  if (c.method) rows.push(["Classification", `${c.resolved_type || c.document_type || ""} via ${c.method}` + (c.reason ? ` · ${c.reason}` : "")]);
+  if (r.review_details?.held_because) rows.push(["Held because", r.review_details.held_because]);
+  if (!rows.length) return '<div class="muted">No decisions yet.</div>';
+  return `<div class="decision-box kv">${rows.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div>`;
+}
+
+function render(r) {
+  title.innerHTML = `${esc(r.record_type)} ${badge(r.processing_status)} ${badge(r.source_channel)}`;
+  sub.innerHTML = `${esc(r.source_filename || "")} · received ${esc(fmtTime(r.ingested_at))} · <span class="mono">${esc(r.record_id)}</span>`;
+  body.innerHTML = `
+    <section><h4>Outcome</h4><div class="kv">
+      <div>Status</div><div>${badge(r.processing_status)} ${esc(r.processing_remarks || "")}</div>
+      <div>Guardrail</div><div>${badge(r.guardrail_status)}</div>
+      <div>Risk</div><div>${badge(r.risk_level)} ${signalChips(r.signal_codes)}</div>
+      <div>Trace id</div><div class="mono">${esc(r.trace_id)}</div>
+      <div>Content hash</div><div class="mono">${esc(r.content_hash)}</div>
+    </div></section>
+    <section><h4>Decisions</h4>${decisionSummary(r)}</section>
+    <section><h4>Risk signals (${r.signals.length})</h4>${r.signals.length ? r.signals.map(signalCard).join("") : '<div class="muted">None</div>'}</section>
+    <section><h4>Timeline <span class="live" id="panel-live" ${FINAL.has(r.processing_status) ? "hidden" : ""}><span class="dot"></span>Live</span></h4>
+      <ul class="timeline" id="timeline">${r.audit_trail.map(timelineItem).join("")}</ul></section>
+    <section><h4>Raw payload (as received)</h4><pre class="json">${esc(JSON.stringify(r.raw_payload, null, 2))}</pre></section>`;
+  body.querySelectorAll("button[data-sig]").forEach(btn => btn.addEventListener("click", () => reviewSignal(btn.dataset.sig, btn.dataset.act)));
+}
+
+async function reviewSignal(id, action) {
+  const note = body.querySelector(`input[data-note="${id}"]`).value.trim();
+  if (note.length < 3) return toast("A note is required", true);
+  const name = reviewer.require();
+  if (!name) return;
+  try {
+    await api.post(`/api/v1/risk-signals/${id}/review`, { action, reviewer: name, note });
+    toast(`Signal ${action === "DISMISS" ? "dismissed" : "acknowledged"}`);
+    await load(current, true);
+    if (onChange) onChange();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function load(id, full = false) {
+  if (!full && lastAudit) {
+    // Live check: only re-render when new timeline steps exist.
+    const delta = await api.get(`/api/v1/records/${id}?audit_since=${encodeURIComponent(lastAudit)}`);
+    if (id !== current || !delta.audit_trail.length) return delta;
+  }
+  const r = await api.get(`/api/v1/records/${id}`);
+  if (id !== current) return r;
+  const scroll = body.scrollTop;
+  render(r);
+  body.scrollTop = scroll;
+  const last = r.audit_trail[r.audit_trail.length - 1];
+  if (last) lastAudit = last.created_at;
+  if (FINAL.has(r.processing_status) && stopPoll) { stopPoll(); stopPoll = null; }
+  return r;
+}
+
+export async function openRecord(id, changed) {
+  if (stopPoll) stopPoll();
+  current = id;
+  lastAudit = null;
+  onChange = changed || null;
+  body.innerHTML = '<div class="muted">Loading…</div>';
+  panel.classList.add("open");
+  overlay.classList.add("open");
+  try {
+    const r = await load(id, true);
+    if (!FINAL.has(r.processing_status)) stopPoll = every(() => load(id));
+  } catch (e) { body.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+=== static/review.js
+// Review queue: held records by decision type, risk signals. Every action needs a name and a note.
+import { api, badge, esc, every, fmtTime, reviewer, signalChips, toast } from "/static/api.js";
+import { openRecord } from "/static/panel.js";
+
+const nameInput = document.getElementById("reviewer");
+const tabs = document.getElementById("queue-tabs");
+const queueEl = document.getElementById("queue");
+const help = document.getElementById("queue-help");
+let active = "guardrail";
+let data = null;
+let busy = false;
+
+nameInput.value = reviewer.get();
+nameInput.addEventListener("change", () => reviewer.set(nameInput.value));
+
+const HELP = {
+  guardrail: "The AI guardrail could not settle these (low confidence, models disagreed, unverifiable evidence, or a model error). Release sends the record on through the pipeline; Reject is final.",
+  duplicates: "Same supplier and invoice number (after normalisation) as an earlier invoice. Nothing was stored yet.",
+  master_data: "Requested changes to supplier bank, IFSC, tax ID or contact details, and master data sent on the external channel. Nothing was changed. Approval with a callback to a contact on file arrives in Phase 2; for now, review the requested change.",
+  extraction: "The document could not be mapped to Orvane's format with every amount and ID found in the source. Fix the source and resubmit, or reprocess.",
+  signals: "Advisory warnings. They never block or change data. Acknowledge (seen, still relevant) or dismiss (not a concern); both need a note.",
+};
+
+function requireAction(item) {
+  const name = nameInput.value.trim();
+  if (!name) { toast("Enter your name at the top first", true); nameInput.focus(); return null; }
+  reviewer.set(name);
+  const note = queueEl.querySelector(`input[data-note="${item}"]`)?.value.trim() || "";
+  if (note.length < 3) { toast("A note is required (at least 3 characters)", true); return null; }
+  return { name, note };
+}
+
+async function act(url, payload, okMsg) {
+  if (busy) return;
+  busy = true;
+  try { await api.post(url, payload); toast(okMsg); await refresh(); }
+  catch (e) { toast(e.message, true); }
+  finally { busy = false; }
+}
+
+function head(r) {
+  return `<div class="q-head">${badge(r.risk_level)} <strong>${esc(r.record_type)}</strong> ${badge(r.source_channel)}
+    <span class="muted">${esc(r.source_filename || "")} · waiting since ${esc(fmtTime(r.updated_at))}</span>
+    ${signalChips(r.signal_codes)}
+    <a href="#" data-open="${r.record_id}" style="margin-left:auto">Open record →</a></div>`;
+}
+
+function compare(details) {
+  const cur = details.current || {}, req = details.requested || {};
+  const keys = details.changed_fields?.length ? details.changed_fields : Object.keys(req);
+  if (!keys.length) return "";
+  return `<div class="compare"><div class="h">Field</div><div class="h">Current (on file)</div><div class="h">Requested</div>
+    ${keys.map(k => `<div>${esc(k)}</div><div>${esc(cur[k] ?? "—")}</div><div class="${(details.changed_fields || []).includes(k) ? "changed" : ""}">${esc(req[k] ?? "—")}</div>`).join("")}</div>`;
+}
+
+function duplicateDetails(d) {
+  const inc = d.incoming || {};
+  return `<div class="compare"><div class="h"></div><div class="h">Incoming</div><div class="h">Earlier invoice(s)</div>
+    <div>Number</div><div>${esc(inc.invoice_number)}</div><div>${(d.matches || []).map(m => esc(m.invoice_number)).join("<br>")}</div>
+    <div>Date</div><div>${esc(inc.invoice_date)}</div><div>${(d.matches || []).map(m => esc(m.invoice_date)).join("<br>")}</div>
+    <div>Total</div><div>${esc(inc.total_amount)} ${esc(inc.currency || "")}</div><div>${(d.matches || []).map(m => esc(m.total_amount)).join("<br>")}</div>
+    <div>Status</div><div>new</div><div>${(d.matches || []).map(m => esc(m.status)).join("<br>")}</div></div>`;
+}
+
+function guardrailDetails(d) {
+  const g = d.guardrail || {};
+  const ev = (g.verified_suspicions || []).map(s => `<li>“${esc(s.quoted_text)}” <span class="muted">(${esc(s.field_path)}) ${esc(s.explanation)}</span></li>`)
+    .concat((g.unverified_suspicions || []).map(s => `<li class="muted">Unverified claim: “${esc(s.quoted_text)}”</li>`));
+  return (d.escalation_reason ? `<div class="muted">Escalated because: ${esc(d.escalation_reason)}</div>` : "") +
+    (ev.length ? `<ul>${ev.join("")}</ul>` : "");
+}
+
+function recordItem(r) {
+  const d = r.review_details || {};
+  let body = "", actions = "";
+  const note = `<input type="text" data-note="${r.record_id}" placeholder="Note (required)">`;
+  if (active === "guardrail") {
+    body = guardrailDetails(d);
+    actions = `${note}<button class="btn ok small" data-act="guardrail" data-dec="RELEASE" data-id="${r.record_id}">Release to pipeline</button>
+      <button class="btn danger small" data-act="guardrail" data-dec="REJECT" data-id="${r.record_id}">Reject</button>`;
+  } else if (active === "duplicates") {
+    body = duplicateDetails(d);
+    actions = `${note}<button class="btn ok small" data-act="duplicate" data-dec="NOT_DUPLICATE" data-id="${r.record_id}">Not a duplicate → continue</button>
+      <button class="btn danger small" data-act="duplicate" data-dec="CONFIRM_DUPLICATE" data-id="${r.record_id}">Confirm duplicate → reject</button>`;
+  } else if (active === "master_data") {
+    body = compare(d);
+    actions = `<span class="muted">Approval with callback evidence arrives in Phase 2 (supplier-master team).</span>`;
+  } else if (active === "extraction") {
+    body = (d.problems || d.errors || []).length ? `<ul>${(d.problems || d.errors).map(p => `<li>${esc(p.field || p.loc)}: ${esc(p.problem || p.msg)}</li>`).join("")}</ul>` : "";
+    actions = `${note}<button class="btn secondary small" data-act="reprocess" data-id="${r.record_id}">Reprocess</button>`;
+  }
+  return `<div class="qitem">${head(r)}<div class="held">${esc(r.held_because || "")}</div>${body}<div class="q-actions">${actions}</div></div>`;
+}
+
+function signalItem(s) {
+  return `<div class="qitem"><div class="q-head">${badge(s.severity)} <strong>${esc(s.signal_code.replaceAll("_", " "))}</strong>
+    <span class="chip">${esc(s.source)} · ${esc(s.detector)}</span><span class="muted">${esc(fmtTime(s.created_at))}</span>
+    <a href="#" data-open="${s.record_id}" style="margin-left:auto">Open record →</a></div>
+    <div class="held">${esc(s.explanation)}</div>
+    <div class="q-actions"><input type="text" data-note="${s.signal_id}" placeholder="Note (required)">
+      <button class="btn secondary small" data-act="signal" data-dec="ACKNOWLEDGE" data-id="${s.signal_id}">Acknowledge</button>
+      <button class="btn secondary small" data-act="signal" data-dec="DISMISS" data-id="${s.signal_id}">Dismiss</button></div></div>`;
+}
+
+function render() {
+  const counts = { guardrail: data.guardrail.length, duplicates: data.duplicates.length, master_data: data.master_data.length,
+                   extraction: data.extraction.length, signals: data.signals_total };
+  tabs.querySelectorAll("button[data-q]").forEach(b => {
+    b.classList.toggle("active", b.dataset.q === active);
+    const n = b.querySelector(".n");
+    if (n) n.textContent = counts[b.dataset.q] ? ` ${counts[b.dataset.q]}` : "";
+  });
+  help.textContent = HELP[active] || "";
+  // Keep typed notes across live refreshes.
+  const notes = {};
+  queueEl.querySelectorAll("input[data-note]").forEach(i => (notes[i.dataset.note] = i.value));
+  const items = active === "signals" ? data.signals.map(signalItem) : data[active].map(recordItem);
+  queueEl.innerHTML = items.join("") || '<div class="card empty">Nothing waiting here.</div>';
+  queueEl.querySelectorAll("input[data-note]").forEach(i => { if (notes[i.dataset.note]) i.value = notes[i.dataset.note]; });
+  queueEl.querySelectorAll("a[data-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openRecord(a.dataset.open, refresh); }));
+  queueEl.querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", () => {
+    const who = requireAction(b.dataset.id);
+    if (!who) return;
+    const { act: kind, dec, id } = b.dataset;
+    if (kind === "guardrail") act(`/api/v1/records/${id}/guardrail-review`, { decision: dec, reviewer: who.name, note: who.note }, dec === "RELEASE" ? "Released" : "Rejected");
+    if (kind === "duplicate") act(`/api/v1/records/${id}/duplicate-review`, { decision: dec, reviewer: who.name, note: who.note }, "Decision recorded");
+    if (kind === "reprocess") act(`/api/v1/records/${id}/reprocess`, { reviewer: who.name, note: who.note }, "Queued for reprocessing");
+    if (kind === "signal") act(`/api/v1/risk-signals/${id}/review`, { action: dec, reviewer: who.name, note: who.note }, "Signal updated");
+  }));
+}
+
+async function refresh() {
+  // Don't redraw while someone is typing a note.
+  if (document.activeElement && document.activeElement.matches("input[data-note]")) return;
+  data = await api.get("/api/v1/review-queue");
+  render();
+}
+
+tabs.querySelectorAll("button[data-q]").forEach(b => b.addEventListener("click", () => { if (b.disabled) return; active = b.dataset.q; render(); }));
+refresh();
+every(refresh);
+=== static/upload.js
+// Shared upload component for the ERP and external intake screens.
+import { api, badge, esc, every, FINAL, signalChips, toast } from "/static/api.js";
+import { openRecord } from "/static/panel.js";
+
+const card = document.getElementById("upload-card");
+const channel = card.dataset.channel;
+const base = channel === "INTERNAL" ? "/api/v1/internal/intake" : "/api/v1/intake";
+const MAX_FILES = 200, MAX_BYTES = 10 * 1024 * 1024;
+
+const dropzone = document.getElementById("dropzone");
+const input = document.getElementById("file-input");
+const list = document.getElementById("file-list");
+const paste = document.getElementById("paste-input");
+const pasteStatus = document.getElementById("paste-status");
+const submit = document.getElementById("submit-btn");
+const status = document.getElementById("upload-status");
+let mode = "files";
+let files = [];   // {file, ok, error, docs}
+let stopBatch = null;
+
+// --- tabs
+card.querySelectorAll(".tabs button").forEach(btn => btn.addEventListener("click", () => {
+  card.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b === btn));
+  mode = btn.dataset.tab;
+  card.querySelectorAll("[data-pane]").forEach(p => (p.hidden = p.dataset.pane !== mode));
+  refreshSubmit();
+}));
+
+// --- browser-side JSON check before upload
+function countDocs(value) {
+  if (Array.isArray(value)) return value.length;
+  if (value && typeof value === "object" && Object.keys(value).length === 1 && Array.isArray(value.documents)) return value.documents.length;
+  return 1;
+}
+
+async function addFiles(fileList) {
+  for (const file of fileList) {
+    if (files.length >= MAX_FILES) { toast(`At most ${MAX_FILES} files per upload`, true); break; }
+    const entry = { file, ok: false, error: null, docs: 0 };
+    try {
+      const parsed = JSON.parse(await file.text());
+      entry.ok = true;
+      entry.docs = countDocs(parsed);
+    } catch (e) { entry.error = `Invalid JSON: ${e.message}`; }
+    files.push(entry);
+  }
+  renderFiles();
+}
+
+function renderFiles() {
+  list.innerHTML = files.map((f, i) => `<li><span>${esc(f.file.name)} <span class="muted">(${(f.file.size / 1024).toFixed(1)} KB)</span></span>
+    <span>${f.ok ? `<span class="badge ACCEPTED">${f.docs} document${f.docs === 1 ? "" : "s"}</span>` : `<span class="err">${esc(f.error)} · will be skipped</span>`}
+    <button class="btn secondary small" data-rm="${i}">Remove</button></span></li>`).join("");
+  list.querySelectorAll("button[data-rm]").forEach(b => b.addEventListener("click", () => { files.splice(+b.dataset.rm, 1); renderFiles(); }));
+  refreshSubmit();
+}
+
+function refreshSubmit() {
+  if (mode === "files") {
+    const valid = files.filter(f => f.ok);
+    const bytes = valid.reduce((a, f) => a + f.file.size, 0);
+    submit.disabled = !valid.length || bytes > MAX_BYTES;
+    status.textContent = files.length ? `${valid.length} valid file(s), ${valid.reduce((a, f) => a + f.docs, 0)} document(s)` +
+      (bytes > MAX_BYTES ? " · over the 10 MB limit" : "") : "";
+  } else {
+    const text = paste.value.trim();
+    if (!text) { submit.disabled = true; pasteStatus.textContent = ""; return; }
+    try { const v = JSON.parse(text); submit.disabled = false; pasteStatus.innerHTML = `<span class="badge ACCEPTED">Valid JSON · ${countDocs(v)} document(s)</span>`; }
+    catch (e) { submit.disabled = true; pasteStatus.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  }
+}
+
+dropzone.addEventListener("click", () => input.click());
+dropzone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") input.click(); });
+input.addEventListener("change", () => { addFiles(input.files); input.value = ""; });
+["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove("drag"); }));
+dropzone.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+paste.addEventListener("input", refreshSubmit);
+document.getElementById("clear-btn").addEventListener("click", () => { files = []; paste.value = ""; renderFiles(); refreshSubmit(); });
+
+// --- submit
+submit.addEventListener("click", async () => {
+  submit.disabled = true;
+  status.textContent = "Uploading…";
+  try {
+    const result = mode === "files"
+      ? await api.postFiles(`${base}/files`, files.filter(f => f.ok).map(f => f.file))
+      : await api.postRaw(`${base}/json`, paste.value, "pasted.json");
+    const t = result.totals;
+    toast(`Batch received: ${t.accepted} new, ${t.duplicates} duplicate, ${t.rejected} rejected`);
+    status.textContent = "";
+    files = []; paste.value = ""; renderFiles();
+    showBatch(result);
+  } catch (e) {
+    toast(e.message, true);
+    status.textContent = "";
+    refreshSubmit();
+  }
+});
+
+// --- batch progress (live)
+function showBatch(result) {
+  if (stopBatch) stopBatch();
+  document.getElementById("batch-card").hidden = false;
+  document.getElementById("batch-meta").innerHTML = `${esc(result.channel)} · batch <span class="mono">${esc(result.batch_id.slice(0, 8))}</span>`;
+  const dupes = result.files.flatMap(f => f.documents.filter(d => d.status === "DUPLICATE").map(d => ({ ...d, filename: f.filename })));
+  const live = document.getElementById("batch-live");
+  live.classList.remove("paused");
+
+  const refresh = async () => {
+    const b = await api.get(`/api/v1/intake/batches/${result.batch_id}`);
+    const rows = b.records.map(r => `<tr data-id="${r.record_id}">
+      <td>${esc(r.source_filename || "")}</td><td>${badge(r.processing_status)}</td><td>${esc(r.record_type)}</td>
+      <td>${badge(r.guardrail_status)}${r.decided_by ? ` <span class="chip">${esc(r.decided_by)}</span>` : ""}</td>
+      <td>${badge(r.risk_level)} ${signalChips(r.signal_codes)}</td><td class="wrap">${esc(r.processing_remarks || "")}</td></tr>`);
+    const dupRows = dupes.map(d => `<tr data-id="${d.duplicate_of}"><td>${esc(d.filename || "")}</td><td>${badge("DUPLICATE")}</td>
+      <td colspan="4" class="wrap">Exact copy of an earlier record on this channel; no new record created (click to open the original).</td></tr>`);
+    const tbody = document.getElementById("batch-rows");
+    tbody.innerHTML = rows.concat(dupRows).join("") || '<tr><td colspan="6" class="empty">No new records in this batch.</td></tr>';
+    tbody.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => openRecord(tr.dataset.id)));
+    const counts = {};
+    b.records.forEach(r => (counts[r.processing_status] = (counts[r.processing_status] || 0) + 1));
+    document.getElementById("batch-summary").innerHTML = `<span><b>${b.finished}</b> of <b>${b.total}</b> finished</span>` +
+      Object.entries(counts).map(([k, v]) => `<span>${badge(k)} <b>${v}</b></span>`).join("") +
+      (dupes.length ? `<span>${badge("DUPLICATE")} <b>${dupes.length}</b></span>` : "");
+    if (b.records.every(r => FINAL.has(r.processing_status))) {
+      if (stopBatch) { stopBatch(); stopBatch = null; }
+      live.classList.add("paused");
+      live.querySelector("span:last-child").textContent = "Done";
+    }
+  };
+  refresh();
+  stopBatch = every(refresh);
+}

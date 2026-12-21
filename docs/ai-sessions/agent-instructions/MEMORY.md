@@ -1,0 +1,3 @@
+- [Plan before building](plan-before-build.md) — always give a detailed plan and wait for approval before any code
+- [Orvane project context](orvane-project-context.md) — FDE invoice-agent assessment: deliverables, client rules, stack, phases
+- [User does commits](user-does-commits.md) — never commit or branch; user owns git history

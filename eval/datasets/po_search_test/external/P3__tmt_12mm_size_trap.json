@@ -1,0 +1,28 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "ASW/1352",
+  "invoice_date": "2026-12-15",
+  "supplier_name": "Aravalli Steel Works",
+  "supplier_code": "SUP-102",
+  "supplier_tax_id": "08AAFCA7310M1ZQ",
+  "bank_account": "31870411209",
+  "ifsc_code": "SBIN0004521",
+  "contact_email": "accounts@aravallisteel.example",
+  "currency": "INR",
+  "subtotal": 274000,
+  "freight_amount": 0,
+  "tax_amount": 49320,
+  "total_amount": 323320,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "description": "TMT bar 12mm Fe500D",
+      "quantity": 4,
+      "uom": "MT",
+      "unit_price": 68500,
+      "tax_rate": 18,
+      "line_amount": 274000
+    }
+  ]
+}

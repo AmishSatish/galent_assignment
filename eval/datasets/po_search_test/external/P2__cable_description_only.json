@@ -1,0 +1,28 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "NE/INV/2026/634",
+  "invoice_date": "2026-12-15",
+  "supplier_name": "Nilgiri Electricals",
+  "supplier_code": "SUP-105",
+  "supplier_tax_id": "33AADFN2209H1Z2",
+  "bank_account": "40071190882",
+  "ifsc_code": "CNRB0002210",
+  "contact_email": "billing@nilgirielectricals.example",
+  "currency": "INR",
+  "subtotal": 132000,
+  "freight_amount": 0,
+  "tax_amount": 23760,
+  "total_amount": 155760,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "description": "Armoured copper cable 4 core x 10 sq mm",
+      "quantity": 5,
+      "uom": "ROLL",
+      "unit_price": 26400,
+      "tax_rate": 18,
+      "line_amount": 132000
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Document formats
 
-What each intake channel accepts. The source of truth is [`app/schemas/documents.py`](../app/schemas/documents.py).
+What each intake channel accepts. The source of truth is [`app/schemas/documents.py`](../../app/schemas/documents.py).
 
-All intake is JSON. A file or a request body may hold one document `{...}`, a list `[{...}, ...]`, or `{"documents": [...]}`. Models: [`app/schemas/documents.py`](../app/schemas/documents.py).
+All intake is JSON. A file or a request body may hold one document `{...}`, a list `[{...}, ...]`, or `{"documents": [...]}`. Models: [`app/schemas/documents.py`](../../app/schemas/documents.py).
 
 ## Channels
 
@@ -83,4 +83,4 @@ Matching rules the checks read: `PRICE_TOLERANCE` (`max_pct`, `max_amount`), `QU
 
 ---
 
-[← Documentation index](README.md) · [Project README](../README.md)
+[← Documentation index](../README.md) · [Project README](../../README.md)

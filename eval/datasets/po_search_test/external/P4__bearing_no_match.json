@@ -1,0 +1,28 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "MBC-2690",
+  "invoice_date": "2026-12-16",
+  "supplier_name": "Malabar Bearings Co",
+  "supplier_code": "SUP-106",
+  "supplier_tax_id": "32AAKFM6614B1ZT",
+  "bank_account": "1287300045519",
+  "ifsc_code": "FDRL0001287",
+  "contact_email": "accounts@malabarbearings.example",
+  "currency": "INR",
+  "subtotal": 72500,
+  "freight_amount": 0,
+  "tax_amount": 13050,
+  "total_amount": 85550,
+  "payment_terms_days": 30,
+  "lines": [
+    {
+      "line_number": 1,
+      "description": "Taper roller bearing 32210",
+      "quantity": 50,
+      "uom": "EA",
+      "unit_price": 1450,
+      "tax_rate": 18,
+      "line_amount": 72500
+    }
+  ]
+}

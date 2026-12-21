@@ -1,6 +1,6 @@
 # Data model
 
-PostgreSQL 16. The baseline is [`db/init.sql`](../db/init.sql), and changes are in [`db/migrations/`](../db/migrations), applied once each on API startup and tracked in `schema_migrations`. Keys are UUIDs. Money is `NUMERIC(18,2)`, quantities `NUMERIC(18,6)`.
+PostgreSQL 16. The baseline is [`db/init.sql`](../../db/init.sql), and changes are in [`db/migrations/`](../../db/migrations), applied once each on API startup and tracked in `schema_migrations`. Keys are UUIDs. Money is `NUMERIC(18,2)`, quantities `NUMERIC(18,6)`.
 
 ```mermaid
 erDiagram
@@ -115,4 +115,4 @@ erDiagram
 
 ---
 
-[← Documentation index](README.md) · [Project README](../README.md)
+[← Documentation index](../README.md) · [Project README](../../README.md)

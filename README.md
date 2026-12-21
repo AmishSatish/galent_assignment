@@ -117,12 +117,18 @@ curl -s localhost:8000/health     # {"status":"ok"}
 
 Click your name (top right) to set it first. Every review action is recorded under it.
 
-### 7. Load the sample scenario
+### 7. Load the test data
 
-The database starts empty. [`eval/datasets/orvane25`](eval/datasets/orvane25) holds a complete synthetic scenario: 6 suppliers, 30 POs and 39 test cases (good, bad, borderline and guardrail attacks). Upload it in this order, waiting on the Activity screen for each step to finish:
+The database starts empty. There are two synthetic datasets, and they must be loaded **in this order**, because the second uses the first one's suppliers, items and contracts:
 
-| Step | Screen | Files (under `eval/datasets/orvane25/`) |
+* **A. [`eval/datasets/orvane25`](eval/datasets/orvane25):** the main scenario. 6 suppliers, 30 POs and 39 test cases (good, bad, borderline and guardrail attacks).
+* **B. [`eval/datasets/po_search_test`](eval/datasets/po_search_test):** 4 invoices with no PO number and no SKU, to test how the system finds the right purchase order.
+
+Upload each step on the screen shown, and wait on the **Activity** screen for it to finish before starting the next:
+
+| Step | Screen | Files |
 |---|---|---|
+| **A. `eval/datasets/orvane25/`** | | |
 | 1 | ERP | `erp/01_users.json` … `erp/08_goods_receipts.json`, one at a time, in order |
 | 2 | External | all of `external/1_before_invoices/` |
 | 3 | External | all of `external/2_invoices/` |
@@ -131,15 +137,26 @@ The database starts empty. [`eval/datasets/orvane25`](eval/datasets/orvane25) ho
 | 6 | ERP | `erp/10_guardrail_case_pos_and_receipts.json` |
 | 7 | External | all of `external/4a_guardrail_emails/` |
 | 8 | External | all of `external/4b_guardrail_documents/` |
+| **B. `eval/datasets/po_search_test/`** (after A) | | |
+| 9 | ERP | `erp/01_new_pos_and_receipts.json` (4 POs and 4 goods receipts) |
+| 10 | External | all of `external/` (invoices P1–P4) |
 
 Use the file picker on each screen (multi-select works). On Windows with WSL, the repository is at `\\wsl$\<distro>\<path>`. Or use curl:
 
 ```bash
+# A, step 1 (repeat for each ERP file in order)
 curl -s -F "files=@eval/datasets/orvane25/erp/01_users.json" localhost:8000/api/v1/internal/intake/files
+# A, step 3 (a whole external folder at once)
 curl -s $(printf -- '-F files=@%s ' eval/datasets/orvane25/external/2_invoices/*.json) localhost:8000/api/v1/intake/files
+# B, steps 9 and 10
+curl -s -F "files=@eval/datasets/po_search_test/erp/01_new_pos_and_receipts.json" localhost:8000/api/v1/internal/intake/files
+curl -s $(printf -- '-F files=@%s ' eval/datasets/po_search_test/external/*.json) localhost:8000/api/v1/intake/files
 ```
 
-The expected result for each case is in [`ground_truth.json`](eval/datasets/orvane25/ground_truth.json).
+**Where to check the results:**
+
+* **A:** the **Review queue** and **Activity** screens. The expected result for each case is in [`ground_truth.json`](eval/datasets/orvane25/ground_truth.json).
+* **B:** **Review queue → Invoices → Needs PO.** Each invoice shows ranked PO candidates with their reasons. Nothing is linked automatically: click **Link to this PO** on the right candidate, and the three-way match runs again. P1–P3 should re-match CLEAN. P4 has no candidates and should not be linked. Details are in the [dataset README](eval/datasets/po_search_test/README.md).
 
 > **Cost:** ERP uploads never call a model. Each external document makes one Haiku call, and Opus runs only when something looks wrong. The agent (Opus) runs only on invoices with exceptions, and only with `AGENT_ENABLED=true`. The Activity screen shows the real cost of every call.
 

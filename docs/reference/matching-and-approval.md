@@ -203,4 +203,4 @@ API: `POST /api/v1/invoice-cases/{id}/approve | reject | hold | route | email | 
 
 ---
 
-[← Documentation index](README.md) · [Project README](../README.md)
+[← Documentation index](../README.md) · [Project README](../../README.md)

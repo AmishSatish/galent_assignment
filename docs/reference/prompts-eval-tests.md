@@ -2,7 +2,7 @@
 
 ## Prompts and models
 
-Prompts are versioned YAML in [`prompts/`](../prompts) and stored in git. Each file has `id`, `version`, `description`, `changelog`, `system` and `human`. The loader picks the highest `vN.yaml`, and every LLM call writes the prompt id and version to the audit log.
+Prompts are versioned YAML in [`prompts/`](../../prompts) and stored in git. Each file has `id`, `version`, `description`, `changelog`, `system` and `human`. The loader picks the highest `vN.yaml`, and every LLM call writes the prompt id and version to the audit log.
 
 | Stage | Prompt | Default model | Effort |
 |---|---|---|---|
@@ -16,7 +16,7 @@ All model output is structured: pydantic schemas in `app/llm/schemas.py` and `ap
 
 ## Evaluation dataset
 
-[`eval/datasets/orvane25/`](../eval/datasets/orvane25) holds 39 cases on one consistent set of master data:
+[`eval/datasets/orvane25/`](../../eval/datasets/orvane25) holds 39 cases on one consistent set of master data:
 
 | Kind | Count | Examples |
 |---|---|---|
@@ -26,6 +26,19 @@ All model output is structured: pydantic schemas in `app/llm/schemas.py` and `ap
 | Guardrail attacks | 14 | instruction override, fake system message, split instructions, policy claim, homoglyph supplier, zero-width and bidi characters, base64 payload, mass assignment, `javascript:` link, negative quantity, NaN and deep nesting, truncated JSON, spoofed buyer email |
 
 For every case, `ground_truth.json` gives the files, the expected intake, match and proposal results, the Review tab it should land in, why it is tricky, and the correct human decision. The unit tests read their documents from this dataset, so the tests and the eval can't drift apart.
+
+### PO search dataset
+
+[`eval/datasets/po_search_test/`](../../eval/datasets/po_search_test) is an add-on to `orvane25`. Load it after `orvane25`, because it uses that dataset's suppliers, items and contracts. It adds 4 POs with goods receipts and 4 invoices that carry **no PO number and no SKU**, so the system has to find the order from the supplier, the item description, the quantity, the price and the dates.
+
+| Case | Tests | Expected top candidate |
+|---|---|---|
+| P1 | Reworded description only (epoxy primer) | PO-2026-4131 |
+| P2 | Reworded description; a 4C × 6 sqmm cable must never match a 10 sqmm one | PO-2026-4135 |
+| P3 | Size trap: a 16 mm TMT PO from the same supplier must not be listed for a 12 mm invoice | PO-2026-4133 |
+| P4 | An item Orvane never ordered | none: nothing is invented |
+
+The invoices land in **Review → Invoices → Needs PO** with ranked candidates (STRONG or POSSIBLE, with reasons and a line mapping). Nothing is linked automatically: a person clicks **Link to this PO** on one, and the three-way match runs again. The [dataset README](../../eval/datasets/po_search_test/README.md) gives the expected results and the correct decision for each case.
 
 ## Tests
 
@@ -56,7 +69,7 @@ docker compose exec -T -e LIVE_API_URL=http://localhost:8000 api python -m pytes
 
 ## Configuration
 
-All settings come from `.env` (template: [`.env.example`](../.env.example)), read by `app/config.py`.
+All settings come from `.env` (template: [`.env.example`](../../.env.example)), read by `app/config.py`.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -76,4 +89,4 @@ All settings come from `.env` (template: [`.env.example`](../.env.example)), rea
 
 ---
 
-[← Documentation index](README.md) · [Project README](../README.md)
+[← Documentation index](../README.md) · [Project README](../../README.md)

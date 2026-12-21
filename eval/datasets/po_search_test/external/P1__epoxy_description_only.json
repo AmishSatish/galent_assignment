@@ -1,0 +1,28 @@
+{
+  "document_type": "INVOICE",
+  "invoice_number": "KC/2026/0171",
+  "invoice_date": "2026-12-14",
+  "supplier_name": "Konkan Coatings Pvt Ltd",
+  "supplier_code": "SUP-103",
+  "supplier_tax_id": "27AABCK9032P1Z8",
+  "bank_account": "912020047730184",
+  "ifsc_code": "UTIB0000247",
+  "contact_email": "accounts@konkancoatings.example",
+  "currency": "INR",
+  "subtotal": 492000,
+  "freight_amount": 0,
+  "tax_amount": 88560,
+  "total_amount": 580560,
+  "payment_terms_days": 45,
+  "lines": [
+    {
+      "line_number": 1,
+      "description": "Epoxy zinc phosphate primer, two pack, grey",
+      "quantity": 60,
+      "uom": "PAIL",
+      "unit_price": 8200,
+      "tax_rate": 18,
+      "line_amount": 492000
+    }
+  ]
+}
