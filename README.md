@@ -124,11 +124,12 @@ The database starts empty. There are two synthetic datasets, and they must be lo
 * **A. [`eval/datasets/orvane25`](eval/datasets/orvane25):** the main scenario. 6 suppliers, 30 POs and 39 test cases (good, bad, borderline and guardrail attacks).
 * **B. [`eval/datasets/po_search_test`](eval/datasets/po_search_test):** 4 invoices with no PO number and no SKU, to test how the system finds the right purchase order.
 
-Upload each step on the screen shown, and wait on the **Activity** screen for it to finish before starting the next:
+Upload each step on the screen shown, and wait on the **Activity** screen for it to finish before starting the next.
+
+**A. Main scenario: [`eval/datasets/orvane25/`](eval/datasets/orvane25)**
 
 | Step | Screen | Files |
 |---|---|---|
-| **A. `eval/datasets/orvane25/`** | | |
 | 1 | ERP | `erp/01_users.json` … `erp/08_goods_receipts.json`, one at a time, in order |
 | 2 | External | all of `external/1_before_invoices/` |
 | 3 | External | all of `external/2_invoices/` |
@@ -137,7 +138,11 @@ Upload each step on the screen shown, and wait on the **Activity** screen for it
 | 6 | ERP | `erp/10_guardrail_case_pos_and_receipts.json` |
 | 7 | External | all of `external/4a_guardrail_emails/` |
 | 8 | External | all of `external/4b_guardrail_documents/` |
-| **B. `eval/datasets/po_search_test/`** (after A) | | |
+
+**B. PO search: [`eval/datasets/po_search_test/`](eval/datasets/po_search_test)** (only after A)
+
+| Step | Screen | Files |
+|---|---|---|
 | 9 | ERP | `erp/01_new_pos_and_receipts.json` (4 POs and 4 goods receipts) |
 | 10 | External | all of `external/` (invoices P1–P4) |
 
